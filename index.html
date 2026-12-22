@@ -15,19 +15,28 @@
 
 <header class="masthead">
   <img class="logo" src="logo.jpg" alt="NIK MASOO" width="1024" height="1024">
-  <p class="statement">A machine built in Python by <a href="https://ehsansaboohi.github.io">Ehsan Saboohi</a>.<br>It reads. Eight short stories.</p>
+  <div>
+    <h1 class="brand"><span class="prompt">&gt;&gt;&gt;</span>NIK MASOO<span class="dot">.</span></h1>
+    <p class="statement"><span class="tri">&quot;&quot;&quot;</span>a machine built in python by
+      <a href="https://ehsansaboohi.github.io">ehsan saboohi</a>.<br>
+      it reads. eight short stories.<span class="tri"> &quot;&quot;&quot;</span></p>
+  </div>
 </header>
 
 <main>
 
   <section class="machine" aria-label="machine screen">
-    <div class="screen" id="screen" role="log" aria-live="polite"></div>
+    <div class="screen" id="screen" role="log" aria-live="off"></div>
     <div class="bar">
+      <button class="navb" id="prev" aria-label="previous story">&#9664;</button>
+      <button class="navb" id="next" aria-label="next story">&#9654;</button>
       <span class="now" id="now">idle</span>
+      <input class="seek" id="seek" type="range" min="0" max="1000" value="0" aria-label="seek">
       <span class="clock" id="clock">00:00 / 00:00</span>
     </div>
   </section>
 
+  <p class="rack-title"><b>#</b> the eight stories &mdash; import one</p>
   <section class="rack" id="rack" aria-label="the eight stories"></section>
 
 </main>
@@ -41,7 +50,7 @@
     <a href="https://ehsansaboohi.bandcamp.com/album/politics-aesthetics-no-vi-eight-short-stories-vol-3">Vol. 3</a>
   </p>
   <p class="foot-line"><a href="nikmasoo.py">source</a> <span>/</span> <a href="https://github.com/ehsansaboohi">github</a></p>
-  <p class="foot-dim">Nik Masoo · machine storyteller · text and sound by Ehsan Saboohi</p>
+  <p class="foot-dim">Nik Masoo &middot; machine storyteller &middot; text and sound by Ehsan Saboohi</p>
 </footer>
 
 <audio id="player" preload="none"></audio>
