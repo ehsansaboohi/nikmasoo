@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NIK MASOO</title>
+<meta name="description" content="Nik Masoo — a machine built in Python by Ehsan Saboohi. Eight short stories, read by the machine.">
+<meta property="og:title" content="NIK MASOO">
+<meta property="og:description" content="Eight short stories, read by the machine.">
+<meta property="og:image" content="logo.jpg">
+<link rel="icon" href="logo.jpg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="masthead">
+  <img class="logo" src="logo.jpg" alt="NIK MASOO" width="1024" height="1024">
+  <p class="statement">A machine built in Python by <a href="https://ehsansaboohi.github.io">Ehsan Saboohi</a>.<br>It reads. Eight short stories.</p>
+</header>
+
+<main>
+
+  <section class="machine" aria-label="machine screen">
+    <div class="screen" id="screen" role="log" aria-live="polite"></div>
+    <div class="bar">
+      <span class="now" id="now">idle</span>
+      <span class="clock" id="clock">00:00 / 00:00</span>
+    </div>
+  </section>
+
+  <section class="rack" id="rack" aria-label="the eight stories"></section>
+
+</main>
+
+<footer>
+  <p class="foot-line">
+    <a href="https://ehsansaboohi.bandcamp.com/album/politics-aesthetics-no-vi-eight-short-stories-vol-1">Vol. 1</a>
+    <span>/</span>
+    <a href="https://ehsansaboohi.bandcamp.com/album/politics-aesthetics-no-vi-eight-short-stories-vol-2">Vol. 2</a>
+    <span>/</span>
+    <a href="https://ehsansaboohi.bandcamp.com/album/politics-aesthetics-no-vi-eight-short-stories-vol-3">Vol. 3</a>
+  </p>
+  <p class="foot-line"><a href="nikmasoo.py">source</a> <span>/</span> <a href="https://github.com/ehsansaboohi">github</a></p>
+  <p class="foot-dim">Nik Masoo · machine storyteller · text and sound by Ehsan Saboohi</p>
+</footer>
+
+<audio id="player" preload="none"></audio>
+<script src="stories.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
