@@ -1,17 +1,18 @@
 /* NIK MASOO — official site. One stylesheet, two versions.
    EN: index.html (ltr) — FA: fa/index.html (rtl).
-   Composition borrowed from the Bandcamp page: black header band, tab strip,
-   square tiles on dark ground. Type stays terminal: mono, prompts, status lines. */
+   Bandcamp-derived structure: pure black header band, tab strip, square cover
+   grid with the title under each cover. Terminal type for the machine only. */
 
 :root{
-  --bg:      #26251f;   /* warm studio grey */
-  --band:    #121210;   /* the black bandcamp header */
-  --screen:  #1c1b17;
-  --fg:      #ddd5c4;   /* cream */
-  --cur-bg:  #37352c;
-  --green:   #6fb99a;   /* the machine's green */
-  --dim:     #8a8371;
-  --rule:    #3a3830;
+  --bg:      #171613;   /* page ground — darker than the logo, cream reads on it */
+  --band:    #0d0d0b;   /* pure black bandcamp header */
+  --screen:  #12110e;
+  --tile:    #0f0f0d;
+  --fg:      #e9e1cf;   /* cream — high contrast */
+  --fg-strong:#f7f1e0;
+  --green:   #7cc4a4;
+  --dim:     #9a927e;
+  --rule:    #34322b;
   --mono: "JetBrains Mono","Cascadia Code","SFMono-Regular",Consolas,"DejaVu Sans Mono",Menlo,"Courier New",monospace;
 }
 
@@ -31,29 +32,25 @@ body{
   position:relative;
 }
 
-/* persian version : vazirmatn, no letter-spacing on persian script */
+/* persian version */
 body[data-lang="fa"]{
   font-family:"Vazirmatn",Tahoma,var(--mono);
   font-size:15.5px;
 }
-body[data-lang="fa"] :is(h1,h2,h3,p,a,blockquote,em,span){
-  letter-spacing:0;
-}
-/* the terminal itself stays ltr mono in both versions */
-.screen,.term-head,.clock,.pos,.spec,.dt-id,.cov-id,.bc-empty,.foot-dim{
-  font-family:var(--mono);
-}
+body[data-lang="fa"] :is(h1,h2,h3,p,a,blockquote,em,span,summary){letter-spacing:0}
+/* the machine stays ltr mono in both versions */
+.screen,.term-head,.clock,.pos{font-family:var(--mono)}
 .screen{direction:ltr;text-align:left}
 blockquote{direction:ltr;text-align:left}
 
-/* grain — the same skin as the logo */
+/* grain — kept subtle */
 body::before{
   content:"";
   position:fixed;
   inset:0;
   z-index:0;
   pointer-events:none;
-  opacity:.28;
+  opacity:.14;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
 }
 body > *{position:relative;z-index:1}
@@ -61,7 +58,7 @@ body > *{position:relative;z-index:1}
 a{color:var(--green);text-decoration:none;border-bottom:1px solid transparent}
 a:hover{border-bottom-color:var(--green)}
 
-/* ---------- masthead : black bandcamp-style band ---------- */
+/* ---------- masthead : black band ---------- */
 
 .masthead{
   background:var(--band);
@@ -88,6 +85,7 @@ a:hover{border-bottom-color:var(--green)}
   width:150px;
   height:auto;
   margin:0 auto 20px;
+  border:1px solid var(--rule);   /* the logo keeps its own edge on the black band */
 }
 
 .head-title{
@@ -95,7 +93,7 @@ a:hover{border-bottom-color:var(--green)}
   font-size:clamp(30px,6vw,52px);
   font-weight:800;
   letter-spacing:.04em;
-  color:#f3ecdc;
+  color:var(--fg-strong);
   line-height:1.05;
 }
 body[data-lang="fa"] .head-title{letter-spacing:0}
@@ -131,15 +129,94 @@ body[data-lang="fa"] .head-title{letter-spacing:0}
   color:var(--dim);
   border-bottom:2px solid transparent;
 }
-.strip a:hover{color:var(--fg);border-bottom-color:var(--dim)}
+.strip a:hover{color:var(--fg-strong);border-bottom-color:var(--dim)}
 body[data-lang="en"] .strip a{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase}
+
+/* ---------- sections : clean order ---------- */
+
+.sec{margin-top:56px}
+
+.sec-title{
+  font-size:15px;
+  font-weight:700;
+  color:var(--fg-strong);
+  margin:0 0 14px;
+  padding-bottom:10px;
+  border-bottom:1px solid var(--rule);
+}
+body[data-lang="en"] .sec-title{font-size:13px;letter-spacing:.2em;text-transform:uppercase}
+
+.sec-note{color:var(--dim);font-size:13.5px;line-height:1.9;margin:0 0 24px;max-width:820px}
+.sec-note em{color:var(--fg);font-style:normal}
+.sec-note code{color:var(--green);font-family:var(--mono);font-size:12.5px}
+body[data-lang="fa"] .sec-note em{font-style:italic}
+
+/* ---------- discography : bandcamp grid, cover + title under it ---------- */
+
+.dgrid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:22px 16px;
+}
+
+.dtile{display:block;color:var(--fg);border-bottom:none}
+.dtile:hover .dt-name{color:var(--green)}
+
+.dtile img{
+  display:block;
+  width:100%;
+  aspect-ratio:1/1;
+  object-fit:cover;
+  background:var(--tile);
+  border:1px solid var(--rule);
+  transition:border-color .15s ease;
+}
+.dtile:hover img{border-color:var(--green)}
+
+.dt-id{
+  display:block;
+  margin-top:8px;
+  font-size:10px;
+  letter-spacing:.18em;
+  color:var(--dim);
+  font-family:var(--mono);
+}
+body[data-lang="fa"] .dt-id{letter-spacing:0;font-size:11px}
+
+.dt-name{
+  display:block;
+  margin-top:3px;
+  font-size:12.5px;
+  line-height:1.5;
+  overflow-wrap:anywhere;
+  transition:color .15s ease;
+}
+
+/* the dedication lives inside its album's section */
+.album-note{
+  margin-top:26px;
+  max-width:820px;
+  border:1px solid var(--rule);
+  background:var(--screen);
+}
+.album-note summary{
+  cursor:pointer;
+  padding:12px 16px;
+  font-size:12.5px;
+  color:var(--green);
+  list-style-position:inside;
+}
+.album-note[open] summary{border-bottom:1px solid var(--rule)}
+.album-note .cope-txt{padding:18px 20px}
+
+.cope-txt p{margin:0 0 16px;font-size:14px;line-height:2}
+.cope-sign{color:var(--dim)}
 
 /* ---------- the machine ---------- */
 
 .machine{
   border:1px solid var(--rule);
   background:var(--screen);
-  margin-top:34px;
 }
 
 .term-head{
@@ -192,8 +269,7 @@ body[data-lang="fa"] .bar .now{text-transform:none;letter-spacing:0}
 .now{color:var(--green)}
 .now.dead{color:var(--dim)}
 
-/* ---------- the rack : 4 × 2 square tiles ---------- */
-
+/* the rack : 4 × 2 square tiles */
 .rack{
   display:grid;
   grid-template-columns:repeat(4,1fr);
@@ -223,7 +299,7 @@ body[data-lang="fa"] .bar .now{text-transform:none;letter-spacing:0}
 .cover:hover{border-color:var(--green)}
 .cover:focus-visible{outline:1px solid var(--green);outline-offset:3px}
 
-.cov-id{font-size:10px;letter-spacing:.2em;color:var(--green)}
+.cov-id{font-size:10px;letter-spacing:.2em;color:var(--green);font-family:var(--mono)}
 body[data-lang="fa"] .cov-id{letter-spacing:0;font-size:11px}
 .cov-name{font-size:12.5px;line-height:1.5;overflow-wrap:anywhere}
 .cov-mark{position:absolute;inset-inline-end:10px;bottom:10px;font-size:10px;color:var(--dim)}
@@ -247,92 +323,10 @@ body[data-lang="fa"] .cov-id{letter-spacing:0;font-size:11px}
 .play.on{background:var(--green);border-color:var(--green);color:var(--screen);font-weight:700}
 .play.dead{color:var(--dim);border-style:dashed}
 
-/* ---------- sections ---------- */
+/* ---------- biography : the official text only ---------- */
 
-.sec{margin-top:60px}
-
-.sec-title{
-  font-size:14px;
-  font-weight:700;
-  color:var(--green);
-  margin:0 0 12px;
-  padding-bottom:10px;
-  border-bottom:1px solid var(--rule);
-}
-body[data-lang="en"] .sec-title{font-size:13px;letter-spacing:.2em;text-transform:uppercase}
-
-.sec-note{color:var(--dim);font-size:13.5px;line-height:1.9;margin:0 0 24px;max-width:820px}
-.sec-note em{color:var(--fg);font-style:normal}
-body[data-lang="fa"] .sec-note em{font-style:italic}
-
-/* ---------- volumes ---------- */
-
-.vols{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-
-.vol-card{
-  border:1px solid var(--rule);
-  background:var(--screen);
-  padding:18px;
-  display:flex;
-  flex-direction:column;
-  gap:10px;
-}
-.vol-kicker{margin:0;font-size:11px;color:var(--green)}
-body[data-lang="en"] .vol-kicker{font-size:10px;letter-spacing:.22em;text-transform:uppercase}
-.vol-title{margin:0;font-size:15px;line-height:1.5;color:#f3ecdc}
-.vol-title{direction:ltr;text-align:start}
-.vol-meta{margin:0;font-size:12px;color:var(--dim);line-height:1.8}
-
-.bc-slot iframe{display:block;border:0;width:100%}
-.bc-empty{font-size:10.5px;color:var(--dim);border:1px dashed var(--rule);padding:10px;line-height:1.6;direction:ltr}
-
-.bc-link{font-size:12px;margin-top:auto}
-body[data-lang="en"] .bc-link{font-size:11px;letter-spacing:.14em;text-transform:uppercase}
-
-/* ---------- about ---------- */
-
-.about-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:28px;align-items:start}
-
-.bio p{margin:0 0 14px;font-size:14.5px;line-height:1.9}
-
-.spec{
-  border:1px solid var(--rule);
-  background:var(--screen);
-  padding:16px;
-  font-size:11.5px;
-}
-body[data-lang="fa"] .spec{font-size:13px;direction:rtl}
-.spec-row{display:flex;gap:12px;margin:0 0 10px;line-height:1.7}
-.spec-key{color:var(--green);min-width:96px;flex-shrink:0}
-.spec-row span:last-child{color:var(--fg);overflow-wrap:anywhere}
-
-/* ---------- in memory of cope ---------- */
-
-.cope-txt{max-width:820px}
-.cope-txt p{margin:0 0 16px;font-size:14.5px;line-height:2}
-.cope-sign{color:var(--dim)}
-
-/* ---------- discography ---------- */
-
-.dgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-
-.dtile{
-  position:relative;
-  display:flex;
-  flex-direction:column;
-  justify-content:space-between;
-  aspect-ratio:1/1;
-  padding:12px;
-  background:var(--band);
-  border:1px solid var(--rule);
-  color:var(--fg);
-  transition:border-color .15s ease;
-}
-.dtile:hover{border-color:var(--green)}
-
-.dt-id{font-size:10px;letter-spacing:.2em;color:var(--green)}
-body[data-lang="fa"] .dt-id{letter-spacing:0;font-size:11.5px}
-.dt-name{font-size:12.5px;line-height:1.5;overflow-wrap:anywhere}
+.bio{max-width:820px}
+.bio p{margin:0 0 16px;font-size:14.5px;line-height:2}
 
 /* ---------- press ---------- */
 
@@ -343,7 +337,7 @@ body[data-lang="fa"] .dt-id{letter-spacing:0;font-size:11.5px}
   margin-bottom:16px;
   max-width:820px;
 }
-.press-head{margin:0 0 10px;font-size:12px;color:var(--green)}
+.press-head{margin:0 0 10px;font-size:12.5px;color:var(--green)}
 body[data-lang="en"] .press-head{font-size:11px;letter-spacing:.14em;text-transform:uppercase}
 .press-item blockquote{
   margin:0 0 12px;
@@ -368,26 +362,21 @@ body[data-lang="en"] .press-head{font-size:11px;letter-spacing:.14em;text-transf
 body[data-lang="en"] .links-row a{font-size:11px;letter-spacing:.14em;text-transform:uppercase}
 .links-row a:hover{border-color:var(--green);color:var(--green)}
 
-/* ---------- footer ---------- */
+/* ---------- footer : one quiet line ---------- */
 
 footer{
   margin-top:64px;
   padding-top:22px;
   border-top:1px solid var(--rule);
-  font-size:11.5px;
   color:var(--dim);
 }
-body[data-lang="en"] footer{font-size:11px;letter-spacing:.14em;text-transform:uppercase}
-.foot-line{margin:0 0 8px}
-.foot-line span{color:var(--rule);margin:0 6px}
-.foot-dim{margin:14px 0 0;text-transform:none;letter-spacing:0}
+.foot-dim{margin:0;font-size:11.5px}
+body[data-lang="en"] .foot-dim{font-size:11px;letter-spacing:.1em;text-transform:uppercase}
 
 /* ---------- responsive ---------- */
 
 @media (max-width:860px){
-  .rack,.dgrid{grid-template-columns:repeat(2,1fr)}
-  .vols{grid-template-columns:1fr}
-  .about-grid{grid-template-columns:1fr}
+  .dgrid,.rack{grid-template-columns:repeat(2,1fr)}
 }
 
 @media (max-width:560px){
@@ -395,5 +384,5 @@ body[data-lang="en"] footer{font-size:11px;letter-spacing:.14em;text-transform:u
   .masthead{margin:0 -14px;padding:38px 18px 26px}
   .strip{margin:0 -14px}
   .screen{height:clamp(200px,34vh,340px);font-size:12px}
-  .rack,.dgrid{gap:10px}
+  .dgrid,.rack{gap:12px}
 }

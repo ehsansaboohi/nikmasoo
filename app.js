@@ -20,29 +20,21 @@
   var BASE = FA ? "../" : "";
 
   var STR = FA ? {
-    idle:     "بی‌کار — یکی از داستان‌ها را انتخاب کن",
     waiting:  "nikmasoo@machine:~$ در انتظار ورود _",
     reading:  "در حال خواندن",
-    noSignal: "بدون سیگنال · صدا منتشر نشده",
+    noSignal: "بدون سیگنال · فایل صوتی یافت نشد",
     noSigTag: "no signal",
     done:     "پایان",
     story:    "داستان",
-    play:     "▶",
-    pause:    "❚❚",
-    read:     "متن",
-    bcEmpty:  "پخش‌کنندهٔ بندکمپ · شناسهٔ آلبوم را در data-bc-album بگذارید (share/embed ← iframe ← album=…)"
+    read:     "متن"
   } : {
-    idle:     "idle — choose a story below",
     waiting:  "nikmasoo@machine:~$ waiting for input _",
     reading:  "reading",
-    noSignal: "no signal · audio not published",
+    noSignal: "no signal · audio file not found",
     noSigTag: "no signal",
     done:     "done",
     story:    "STORY",
-    play:     "▶",
-    pause:    "❚❚",
-    read:     "txt",
-    bcEmpty:  "bandcamp player · put the album id in data-bc-album (share/embed → iframe → album=…)"
+    read:     "txt"
   };
 
   /* persian digits for the fa version */
@@ -69,7 +61,7 @@
     return num((m < 10 ? "0" : "") + m + ":" + (x < 10 ? "0" : "") + x);
   }
 
-  /* ---------- the rack ---------- */
+  /* ---------- the rack : eight square tiles ---------- */
 
   STORIES.forEach(function (st, i) {
     var card = el("div", "card");
@@ -83,7 +75,7 @@
     card.appendChild(cover);
 
     var under = el("div", "under");
-    var play  = el("button", "play", STR.play);
+    var play  = el("button", "play", "▶");
     play.type = "button";
     under.appendChild(play);
 
@@ -121,7 +113,7 @@
   function paint() {
     ui.forEach(function (u, i) {
       var playing = (i === active) && !audio.paused && !audio.ended;
-      u.play.textContent = playing ? STR.pause : STR.play;
+      u.play.textContent = playing ? "❚❚" : "▶";
       u.play.classList.toggle("on", playing);
       u.cover.classList.toggle("dead", ready[i] === false);
       u.play.classList.toggle("dead", ready[i] === false);
@@ -210,25 +202,6 @@
         .then(paint);
     });
   }
-
-  /* ---------- bandcamp embeds : fill data-bc-album, player appears ---------- */
-
-  document.querySelectorAll(".bc-slot").forEach(function (slot) {
-    var id = (slot.getAttribute("data-bc-album") || "").trim();
-    if (!/^\d+$/.test(id)) {
-      slot.appendChild(el("p", "bc-empty", STR.bcEmpty));
-      return;
-    }
-    var ifr = document.createElement("iframe");
-    ifr.style.width = "100%";
-    ifr.style.height = "120px";
-    ifr.src = "https://bandcamp.com/EmbeddedPlayer/album=" + id +
-              "/size=large/bgcol=1c1b17/linkcol=6fb99a/tracklist=false/artwork=small/transparent=true/";
-    ifr.loading = "lazy";
-    ifr.allow = "autoplay; clipboard-write; encrypted-media";
-    slot.textContent = "";
-    slot.appendChild(ifr);
-  });
 
   var yr = document.getElementById("yr");
   if (yr) yr.textContent = FA ? num(new Date().getFullYear()) : String(new Date().getFullYear());
