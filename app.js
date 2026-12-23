@@ -1,7 +1,6 @@
-/* NIK MASOO — official site logic.
+/* NIK MASOO — official site logic. Shared by EN (index.html) and FA (fa/index.html).
    One audio element. The machine reads; the reading position shows as a thin
-   progress bar — no per-line highlight, no scroll chasing. FA/EN switch,
-   Bandcamp embeds, existence probe. */
+   progress bar — no per-line highlight, no scroll chasing. */
 
 (function () {
   "use strict";
@@ -16,9 +15,46 @@
   var progEl   = document.getElementById("prog-fill");
   var rack     = document.getElementById("rack");
 
+  var FA = document.body.getAttribute("data-lang") === "fa";
+  /* from fa/, assets live one level up */
+  var BASE = FA ? "../" : "";
+
+  var STR = FA ? {
+    idle:     "بی‌کار — یکی از داستان‌ها را انتخاب کن",
+    waiting:  "nikmasoo@machine:~$ در انتظار ورود _",
+    reading:  "در حال خواندن",
+    noSignal: "بدون سیگنال · صدا منتشر نشده",
+    noSigTag: "no signal",
+    done:     "پایان",
+    story:    "داستان",
+    play:     "▶",
+    pause:    "❚❚",
+    read:     "متن",
+    bcEmpty:  "پخش‌کنندهٔ بندکمپ · شناسهٔ آلبوم را در data-bc-album بگذارید (share/embed ← iframe ← album=…)"
+  } : {
+    idle:     "idle — choose a story below",
+    waiting:  "nikmasoo@machine:~$ waiting for input _",
+    reading:  "reading",
+    noSignal: "no signal · audio not published",
+    noSigTag: "no signal",
+    done:     "done",
+    story:    "STORY",
+    play:     "▶",
+    pause:    "❚❚",
+    read:     "txt",
+    bcEmpty:  "bandcamp player · put the album id in data-bc-album (share/embed → iframe → album=…)"
+  };
+
+  /* persian digits for the fa version */
+  function num(x) {
+    if (!FA) return String(x);
+    var d = "۰۱۲۳۴۵۶۷۸۹";
+    return String(x).replace(/[0-9]/g, function (c) { return d[+c]; });
+  }
+
   var ui = [];
-  var active = -1;      // which story is loaded
-  var ready = {};       // per story: audio file exists?
+  var active = -1;
+  var ready = {};
 
   function el(tag, cls, txt) {
     var e = document.createElement(tag);
@@ -30,27 +66,8 @@
   function fmt(s) {
     if (!isFinite(s) || s < 0) s = 0;
     var m = Math.floor(s / 60), x = Math.floor(s % 60);
-    return (m < 10 ? "0" : "") + m + ":" + (x < 10 ? "0" : "") + x;
+    return num((m < 10 ? "0" : "") + m + ":" + (x < 10 ? "0" : "") + x);
   }
-
-  /* ---------- language : FA / EN ---------- */
-
-  var langBtn = document.getElementById("lang-btn");
-  function applyLang() {
-    var fa = false;
-    try { fa = localStorage.getItem("nm-lang") === "fa"; } catch (e) {}
-    document.body.classList.toggle("fa", fa);
-    document.documentElement.lang = fa ? "fa" : "en";
-    document.documentElement.dir  = fa ? "rtl" : "ltr";
-  }
-  if (langBtn) {
-    langBtn.addEventListener("click", function () {
-      var fa = !document.body.classList.contains("fa");
-      try { localStorage.setItem("nm-lang", fa ? "fa" : "en"); } catch (e) {}
-      applyLang();
-    });
-  }
-  applyLang();
 
   /* ---------- the rack ---------- */
 
@@ -59,19 +76,19 @@
 
     var cover = el("button", "cover");
     cover.type = "button";
-    cover.setAttribute("aria-label", "Play Story " + st.id + " — " + st.name);
-    cover.appendChild(el("span", "cov-id", "STORY " + st.id));
+    cover.setAttribute("aria-label", STR.story + " " + st.id + " — " + st.name);
+    cover.appendChild(el("span", "cov-id", STR.story + " " + num(st.id)));
     cover.appendChild(el("span", "cov-name", st.name));
     cover.appendChild(el("span", "cov-mark", "▶"));
     card.appendChild(cover);
 
     var under = el("div", "under");
-    var play  = el("button", "play", "▶");
+    var play  = el("button", "play", STR.play);
     play.type = "button";
     under.appendChild(play);
 
-    var read = el("a", "read", "txt");
-    read.href = "story-" + st.id + ".html";
+    var read = el("a", "read", STR.read);
+    read.href = BASE + "story-" + st.id + ".html";
     under.appendChild(read);
 
     card.appendChild(under);
@@ -86,7 +103,7 @@
 
   function idleScreen() {
     screenEl.textContent = "";
-    screenEl.appendChild(el("div", "ln idle", "nikmasoo@machine:~$ waiting for input _"));
+    screenEl.appendChild(el("div", "ln idle", STR.waiting));
     active = -1;
   }
 
@@ -104,7 +121,7 @@
   function paint() {
     ui.forEach(function (u, i) {
       var playing = (i === active) && !audio.paused && !audio.ended;
-      u.play.textContent = playing ? "❚❚" : "▶";
+      u.play.textContent = playing ? STR.pause : STR.play;
       u.play.classList.toggle("on", playing);
       u.cover.classList.toggle("dead", ready[i] === false);
       u.play.classList.toggle("dead", ready[i] === false);
@@ -126,33 +143,36 @@
     var st = STORIES[i];
     active = i;
     render(i);
-    audio.src = "audio/story-" + st.id + ".mp3";
-    nowEl.textContent = "STORY " + st.id + " · " + st.name;
+    audio.src = BASE + "audio/story-" + st.id + ".mp3";
+    nowEl.textContent = STR.story + " " + num(st.id) + " · " + st.name;
     nowEl.classList.remove("dead");
-    statusEl.textContent = "reading";
-    clockEl.textContent = "00:00 / 00:00";
-    posEl.textContent = "— / " + st.lines.length;
+    statusEl.textContent = STR.reading;
+    clockEl.textContent = fmt(0) + " / " + fmt(0);
+    posEl.textContent = num("—") + " / " + num(st.lines.length);
     if (play) audio.play().catch(function () { noSignal(i); });
     paint();
   }
 
   function noSignal(i) {
     if (i > -1) { ready[i] = false; }
-    nowEl.textContent = "no signal · audio not published";
+    nowEl.textContent = STR.noSignal;
     nowEl.classList.add("dead");
-    statusEl.textContent = "no signal";
-    clockEl.textContent = "00:00 / 00:00";
+    statusEl.textContent = STR.noSigTag;
+    clockEl.textContent = fmt(0) + " / " + fmt(0);
     progEl.style.width = "0";
     paint();
   }
 
   audio.addEventListener("play",  paint);
   audio.addEventListener("pause", paint);
-  audio.addEventListener("ended", function () { paint(); statusEl.textContent = "done"; });
+  audio.addEventListener("ended", function () {
+    paint();
+    statusEl.textContent = STR.done;
+  });
 
   audio.addEventListener("loadedmetadata", function () {
     if (active > -1) ready[active] = true;
-    clockEl.textContent = "00:00 / " + fmt(audio.duration);
+    clockEl.textContent = fmt(0) + " / " + fmt(audio.duration);
     paint();
   });
 
@@ -161,11 +181,11 @@
     var d = audio.duration;
     if (!isFinite(d) || d <= 0) return;
     clockEl.textContent = fmt(audio.currentTime) + " / " + fmt(d);
-    /* reading position: thin green bar only — no line highlight, no scrolling */
+    /* reading position: thin green bar only — no highlight, no scrolling */
     progEl.style.width = ((audio.currentTime / d) * 100).toFixed(2) + "%";
     var n = STORIES[active].lines.length;
     var k = Math.min(n, Math.floor((audio.currentTime / d) * n) + 1);
-    posEl.textContent = k + " / " + n;
+    posEl.textContent = num(k) + " / " + num(n);
   });
 
   audio.addEventListener("error", function () {
@@ -184,20 +204,19 @@
   function probe() {
     if (location.protocol === "file:") return;
     STORIES.forEach(function (st, i) {
-      fetch("audio/story-" + st.id + ".mp3", { method: "HEAD" })
+      fetch(BASE + "audio/story-" + st.id + ".mp3", { method: "HEAD" })
         .then(function (r) { ready[i] = r.ok; })
         .catch(function () { ready[i] = false; })
         .then(paint);
     });
   }
 
-  /* ---------- bandcamp embeds : fill album ids, embeds appear ---------- */
+  /* ---------- bandcamp embeds : fill data-bc-album, player appears ---------- */
 
   document.querySelectorAll(".bc-slot").forEach(function (slot) {
     var id = (slot.getAttribute("data-bc-album") || "").trim();
     if (!/^\d+$/.test(id)) {
-      slot.appendChild(el("p", "bc-empty",
-        "bandcamp player · put the album id in data-bc-album (share/embed → iframe → album=…)"));
+      slot.appendChild(el("p", "bc-empty", STR.bcEmpty));
       return;
     }
     var ifr = document.createElement("iframe");
@@ -212,7 +231,7 @@
   });
 
   var yr = document.getElementById("yr");
-  if (yr) yr.textContent = String(new Date().getFullYear());
+  if (yr) yr.textContent = FA ? num(new Date().getFullYear()) : String(new Date().getFullYear());
 
   idleScreen();
   paint();

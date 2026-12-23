@@ -1,7 +1,7 @@
-/* NIK MASOO — official site.
+/* NIK MASOO — official site. One stylesheet, two versions.
+   EN: index.html (ltr) — FA: fa/index.html (rtl).
    Composition borrowed from the Bandcamp page: black header band, tab strip,
-   tight square tiles on a dark ground. The type stays terminal: mono, prompts,
-   status lines — structure, not costume. */
+   square tiles on dark ground. Type stays terminal: mono, prompts, status lines. */
 
 :root{
   --bg:      #26251f;   /* warm studio grey */
@@ -13,7 +13,6 @@
   --dim:     #8a8371;
   --rule:    #3a3830;
   --mono: "JetBrains Mono","Cascadia Code","SFMono-Regular",Consolas,"DejaVu Sans Mono",Menlo,"Courier New",monospace;
-  --fa: "Vazirmatn","Tahoma",sans-serif;
 }
 
 *{box-sizing:border-box}
@@ -32,6 +31,21 @@ body{
   position:relative;
 }
 
+/* persian version : vazirmatn, no letter-spacing on persian script */
+body[data-lang="fa"]{
+  font-family:"Vazirmatn",Tahoma,var(--mono);
+  font-size:15.5px;
+}
+body[data-lang="fa"] :is(h1,h2,h3,p,a,blockquote,em,span){
+  letter-spacing:0;
+}
+/* the terminal itself stays ltr mono in both versions */
+.screen,.term-head,.clock,.pos,.spec,.dt-id,.cov-id,.bc-empty,.foot-dim{
+  font-family:var(--mono);
+}
+.screen{direction:ltr;text-align:left}
+blockquote{direction:ltr;text-align:left}
+
 /* grain — the same skin as the logo */
 body::before{
   content:"";
@@ -47,22 +61,27 @@ body > *{position:relative;z-index:1}
 a{color:var(--green);text-decoration:none;border-bottom:1px solid transparent}
 a:hover{border-bottom-color:var(--green)}
 
-/* ---------- FA / EN switch ---------- */
-
-body:not(.fa) .l-fa{display:none}
-body.fa    .l-en{display:none}
-body.fa{font-family:var(--fa)}
-body.fa .spec,body.fa .term-head,body.fa .bar,body.fa .dt-id,body.fa .cov-id{font-family:var(--mono)}
-
-/* ---------- masthead : the black bandcamp-style header ---------- */
+/* ---------- masthead : black bandcamp-style band ---------- */
 
 .masthead{
   background:var(--band);
   margin:0 -20px;
-  padding:44px 24px 34px;
+  padding:46px 24px 34px;
   text-align:center;
   border-bottom:1px solid var(--rule);
+  position:relative;
 }
+
+.lang-link{
+  position:absolute;
+  top:20px;
+  inset-inline-end:24px;
+  font-size:12px;
+  padding:6px 14px;
+  border:1px solid var(--rule);
+  color:var(--green);
+}
+.lang-link:hover{border-color:var(--green)}
 
 .logo{
   display:block;
@@ -79,13 +98,13 @@ body.fa .spec,body.fa .term-head,body.fa .bar,body.fa .dt-id,body.fa .cov-id{fon
   color:#f3ecdc;
   line-height:1.05;
 }
+body[data-lang="fa"] .head-title{letter-spacing:0}
 
 .head-sub{
   margin:14px 0 0;
   color:var(--dim);
   font-size:13px;
-  line-height:1.9;
-  letter-spacing:.02em;
+  line-height:2;
 }
 .head-sub a{color:var(--green)}
 
@@ -108,28 +127,12 @@ body.fa .spec,body.fa .term-head,body.fa .bar,body.fa .dt-id,body.fa .cov-id{fon
 .strip a{
   display:block;
   padding:11px 13px;
-  font-size:11.5px;
-  letter-spacing:.14em;
-  text-transform:uppercase;
+  font-size:12px;
   color:var(--dim);
   border-bottom:2px solid transparent;
 }
-
 .strip a:hover{color:var(--fg);border-bottom-color:var(--dim)}
-
-.lang-btn{
-  margin-left:auto;
-  font-family:var(--mono);
-  font-size:11.5px;
-  letter-spacing:.14em;
-  background:transparent;
-  border:1px solid var(--rule);
-  color:var(--green);
-  padding:6px 12px;
-  margin-right:6px;
-  cursor:pointer;
-}
-.lang-btn:hover{border-color:var(--green)}
+body[data-lang="en"] .strip a{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase}
 
 /* ---------- the machine ---------- */
 
@@ -168,7 +171,7 @@ body.fa .spec,body.fa .term-head,body.fa .bar,body.fa .dt-id,body.fa .cov-id{fon
 .ln{white-space:pre-wrap;overflow-wrap:break-word;color:var(--fg)}
 .ln.code{color:var(--green);opacity:.92}
 .screen .idle{color:var(--dim)}
-/* no highlight line: the reading position is the progress bar only */
+/* no per-line highlight: reading position = the progress bar only */
 
 .prog-track{height:2px;background:var(--rule)}
 .prog-fill{height:100%;width:0;background:var(--green);transition:width .4s linear}
@@ -185,10 +188,11 @@ body.fa .spec,body.fa .term-head,body.fa .bar,body.fa .dt-id,body.fa .cov-id{fon
   text-transform:uppercase;
   color:var(--dim);
 }
+body[data-lang="fa"] .bar .now{text-transform:none;letter-spacing:0}
 .now{color:var(--green)}
 .now.dead{color:var(--dim)}
 
-/* ---------- the rack : 4 × 2 square tiles, no page scroll ---------- */
+/* ---------- the rack : 4 × 2 square tiles ---------- */
 
 .rack{
   display:grid;
@@ -208,11 +212,11 @@ body.fa .spec,body.fa .term-head,body.fa .bar,body.fa .dt-id,body.fa .cov-id{fon
   aspect-ratio:1/1;
   width:100%;
   padding:12px;
-  text-align:left;
+  text-align:start;
   background:var(--band);
   border:1px solid var(--rule);
   color:var(--fg);
-  font-family:var(--mono);
+  font-family:inherit;
   cursor:pointer;
   transition:border-color .15s ease;
 }
@@ -220,22 +224,21 @@ body.fa .spec,body.fa .term-head,body.fa .bar,body.fa .dt-id,body.fa .cov-id{fon
 .cover:focus-visible{outline:1px solid var(--green);outline-offset:3px}
 
 .cov-id{font-size:10px;letter-spacing:.2em;color:var(--green)}
-.cov-name{font-size:12px;line-height:1.4;color:var(--fg);overflow-wrap:anywhere}
-.cov-mark{position:absolute;right:10px;bottom:10px;font-size:10px;color:var(--dim)}
+body[data-lang="fa"] .cov-id{letter-spacing:0;font-size:11px}
+.cov-name{font-size:12.5px;line-height:1.5;overflow-wrap:anywhere}
+.cov-mark{position:absolute;inset-inline-end:10px;bottom:10px;font-size:10px;color:var(--dim)}
 .cover.dead{border-style:dashed}
 .cover.dead .cov-id{color:var(--dim)}
 
 .under{display:flex;justify-content:space-between;gap:8px;margin-top:8px}
 
 .play,.read{
-  font-family:var(--mono);
-  font-size:10.5px;
-  letter-spacing:.12em;
-  text-transform:uppercase;
+  font-family:inherit;
+  font-size:11px;
   background:transparent;
   border:1px solid var(--rule);
   color:var(--fg);
-  padding:5px 9px;
+  padding:5px 12px;
   cursor:pointer;
   transition:all .15s ease;
 }
@@ -249,18 +252,18 @@ body.fa .spec,body.fa .term-head,body.fa .bar,body.fa .dt-id,body.fa .cov-id{fon
 .sec{margin-top:60px}
 
 .sec-title{
-  font-size:13px;
+  font-size:14px;
   font-weight:700;
-  letter-spacing:.2em;
-  text-transform:uppercase;
   color:var(--green);
   margin:0 0 12px;
   padding-bottom:10px;
   border-bottom:1px solid var(--rule);
 }
+body[data-lang="en"] .sec-title{font-size:13px;letter-spacing:.2em;text-transform:uppercase}
 
-.sec-note{color:var(--dim);font-size:13px;line-height:1.8;margin:0 0 24px;max-width:820px}
+.sec-note{color:var(--dim);font-size:13.5px;line-height:1.9;margin:0 0 24px;max-width:820px}
 .sec-note em{color:var(--fg);font-style:normal}
+body[data-lang="fa"] .sec-note em{font-style:italic}
 
 /* ---------- volumes ---------- */
 
@@ -274,45 +277,42 @@ body.fa .spec,body.fa .term-head,body.fa .bar,body.fa .dt-id,body.fa .cov-id{fon
   flex-direction:column;
   gap:10px;
 }
-.vol-kicker{margin:0;font-size:10px;letter-spacing:.22em;color:var(--green);text-transform:uppercase}
-.vol-title{margin:0;font-size:15px;line-height:1.4;color:#f3ecdc}
-.vol-meta{margin:0;font-size:11.5px;color:var(--dim);line-height:1.7}
+.vol-kicker{margin:0;font-size:11px;color:var(--green)}
+body[data-lang="en"] .vol-kicker{font-size:10px;letter-spacing:.22em;text-transform:uppercase}
+.vol-title{margin:0;font-size:15px;line-height:1.5;color:#f3ecdc}
+.vol-title{direction:ltr;text-align:start}
+.vol-meta{margin:0;font-size:12px;color:var(--dim);line-height:1.8}
 
-.bc-slot{min-height:0}
-.bc-slot iframe{display:block;border:0}
-.bc-empty{font-size:10.5px;color:var(--dim);border:1px dashed var(--rule);padding:10px;line-height:1.6}
+.bc-slot iframe{display:block;border:0;width:100%}
+.bc-empty{font-size:10.5px;color:var(--dim);border:1px dashed var(--rule);padding:10px;line-height:1.6;direction:ltr}
 
-.bc-link{
-  font-size:11px;
-  letter-spacing:.14em;
-  text-transform:uppercase;
-  margin-top:auto;
-}
+.bc-link{font-size:12px;margin-top:auto}
+body[data-lang="en"] .bc-link{font-size:11px;letter-spacing:.14em;text-transform:uppercase}
 
 /* ---------- about ---------- */
 
 .about-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:28px;align-items:start}
 
-.bio p{margin:0 0 14px;font-size:14px;line-height:1.8}
+.bio p{margin:0 0 14px;font-size:14.5px;line-height:1.9}
 
 .spec{
   border:1px solid var(--rule);
   background:var(--screen);
   padding:16px;
-  font-family:var(--mono);
   font-size:11.5px;
 }
-.spec-row{display:flex;gap:12px;margin:0 0 10px;line-height:1.6}
-.spec-key{color:var(--green);min-width:88px;flex-shrink:0}
+body[data-lang="fa"] .spec{font-size:13px;direction:rtl}
+.spec-row{display:flex;gap:12px;margin:0 0 10px;line-height:1.7}
+.spec-key{color:var(--green);min-width:96px;flex-shrink:0}
 .spec-row span:last-child{color:var(--fg);overflow-wrap:anywhere}
 
 /* ---------- in memory of cope ---------- */
 
 .cope-txt{max-width:820px}
-.cope-txt p{margin:0 0 16px;font-size:14px;line-height:1.9}
+.cope-txt p{margin:0 0 16px;font-size:14.5px;line-height:2}
 .cope-sign{color:var(--dim)}
 
-/* ---------- discography : bandcamp-style square grid ---------- */
+/* ---------- discography ---------- */
 
 .dgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 
@@ -330,9 +330,9 @@ body.fa .spec,body.fa .term-head,body.fa .bar,body.fa .dt-id,body.fa .cov-id{fon
 }
 .dtile:hover{border-color:var(--green)}
 
-.dt-id{font-size:10px;letter-spacing:.2em;color:var(--green);text-transform:uppercase}
-.dt-name{font-size:12.5px;line-height:1.45;overflow-wrap:anywhere}
-.dt-mark{position:absolute;right:10px;bottom:10px;font-size:10px;color:var(--dim)}
+.dt-id{font-size:10px;letter-spacing:.2em;color:var(--green)}
+body[data-lang="fa"] .dt-id{letter-spacing:0;font-size:11.5px}
+.dt-name{font-size:12.5px;line-height:1.5;overflow-wrap:anywhere}
 
 /* ---------- press ---------- */
 
@@ -343,18 +343,18 @@ body.fa .spec,body.fa .term-head,body.fa .bar,body.fa .dt-id,body.fa .cov-id{fon
   margin-bottom:16px;
   max-width:820px;
 }
-.press-head{margin:0 0 10px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--green)}
+.press-head{margin:0 0 10px;font-size:12px;color:var(--green)}
+body[data-lang="en"] .press-head{font-size:11px;letter-spacing:.14em;text-transform:uppercase}
 .press-item blockquote{
   margin:0 0 12px;
   padding:10px 14px;
-  border-left:2px solid var(--rule);
+  border-inline-start:2px solid var(--rule);
   background:var(--band);
   font-size:13px;
-  line-height:1.75;
+  line-height:1.8;
   color:var(--fg);
 }
-.press-en,.press-fa{margin:0 0 8px;font-size:12.5px;line-height:1.8;color:var(--dim)}
-.press-fa{color:var(--fg)}
+.press-en,.press-fa{margin:0;font-size:13px;line-height:1.9;color:var(--fg)}
 
 /* ---------- links ---------- */
 
@@ -362,11 +362,10 @@ body.fa .spec,body.fa .term-head,body.fa .bar,body.fa .dt-id,body.fa .cov-id{fon
 .links-row a{
   border:1px solid var(--rule);
   padding:8px 16px;
-  font-size:11px;
-  letter-spacing:.14em;
-  text-transform:uppercase;
+  font-size:12px;
   color:var(--fg);
 }
+body[data-lang="en"] .links-row a{font-size:11px;letter-spacing:.14em;text-transform:uppercase}
 .links-row a:hover{border-color:var(--green);color:var(--green)}
 
 /* ---------- footer ---------- */
@@ -375,16 +374,15 @@ footer{
   margin-top:64px;
   padding-top:22px;
   border-top:1px solid var(--rule);
-  font-size:11px;
-  letter-spacing:.14em;
-  text-transform:uppercase;
+  font-size:11.5px;
   color:var(--dim);
 }
+body[data-lang="en"] footer{font-size:11px;letter-spacing:.14em;text-transform:uppercase}
 .foot-line{margin:0 0 8px}
 .foot-line span{color:var(--rule);margin:0 6px}
-.foot-dim{margin:14px 0 0;text-transform:none;letter-spacing:0;font-size:11.5px}
+.foot-dim{margin:14px 0 0;text-transform:none;letter-spacing:0}
 
-/* ---------- responsive : 2-col tiles on small screens ---------- */
+/* ---------- responsive ---------- */
 
 @media (max-width:860px){
   .rack,.dgrid{grid-template-columns:repeat(2,1fr)}
@@ -394,7 +392,7 @@ footer{
 
 @media (max-width:560px){
   body{padding:0 14px 48px;font-size:14px}
-  .masthead{margin:0 -14px;padding:34px 18px 26px}
+  .masthead{margin:0 -14px;padding:38px 18px 26px}
   .strip{margin:0 -14px}
   .screen{height:clamp(200px,34vh,340px);font-size:12px}
   .rack,.dgrid{gap:10px}
