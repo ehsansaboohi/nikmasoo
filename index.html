@@ -1,43 +1,258 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NIK MASOO</title>
-<meta name="description" content="Nik Masoo — a machine built in Python by Ehsan Saboohi. Eight short stories, read by the machine.">
-<meta property="og:title" content="NIK MASOO">
-<meta property="og:description" content="Eight short stories, read by the machine.">
+<title>Nik Masoo — Eight Short Stories</title>
+<meta name="description" content="Nik Masoo — official site. An AI composer built in Python by Ehsan Saboohi. Eight short stories, discography, biography, press.">
+<meta property="og:title" content="Nik Masoo — Eight Short Stories">
+<meta property="og:description" content="An AI composer built in Python by Ehsan Saboohi. Eight short stories, read by the machine.">
 <meta property="og:image" content="logo.jpg">
 <link rel="icon" href="logo.jpg">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<header class="masthead">
-  <img class="logo" src="logo.jpg" alt="NIK MASOO" width="1024" height="1024">
-  <div>
-    <h1 class="brand"><span class="prompt">&gt;&gt;&gt;</span>NIK MASOO<span class="dot">.</span></h1>
-    <p class="statement"><span class="tri">&quot;&quot;&quot;</span>a machine built in python by
-      <a href="https://ehsansaboohi.github.io">ehsan saboohi</a>.<br>
-      it reads. eight short stories.<span class="tri"> &quot;&quot;&quot;</span></p>
+<!-- ============ masthead : logo + title, bandcamp-style ============ -->
+<header class="masthead" id="top">
+  <a class="logo-link" href="#top">
+    <img class="logo" src="logo.jpg" alt="NIK MASOO" width="1024" height="1024">
+  </a>
+  <div class="head-id">
+    <h1 class="head-title">NIK MASOO</h1>
+    <p class="head-sub">
+      <span class="l-en">Eight Short Stories &nbsp;·&nbsp; AI Composer — Post-Orientalist Music &amp; Research<br>
+      A machine built in Python by <a href="https://ehsansaboohi.github.io">Ehsan Saboohi</a> · Washington, D.C.</span>
+      <span class="l-fa">هشت داستان کوتاه &nbsp;·&nbsp; آهنگساز هوش مصنوعی — موسیقی پسااستشرق‌گرایی و پژوهش<br>
+      ماشینی ساخته‌شده با پایتون به‌دست <a href="https://ehsansaboohi.github.io">احسان صبوحی</a> · واشینگتن دی‌سی</span>
+    </p>
   </div>
 </header>
 
+<!-- ============ nav strip (bandcamp tab bar) ============ -->
+<nav class="strip">
+  <a href="#machine"><span class="l-en">machine</span><span class="l-fa">ماشین</span></a>
+  <a href="#volumes"><span class="l-en">volumes</span><span class="l-fa">آلبوم‌ها</span></a>
+  <a href="#about"><span class="l-en">about</span><span class="l-fa">درباره</span></a>
+  <a href="#cope"><span class="l-en">memory</span><span class="l-fa">به یاد کوپ</span></a>
+  <a href="#discography"><span class="l-en">discography</span><span class="l-fa">دیسکوگرافی</span></a>
+  <a href="#press"><span class="l-en">press</span><span class="l-fa">مطبوعات</span></a>
+  <a href="#links"><span class="l-en">links</span><span class="l-fa">پیوندها</span></a>
+  <button class="lang-btn" id="lang-btn" type="button" aria-label="switch language">
+    <span class="l-en">فارسی</span><span class="l-fa">EN</span>
+  </button>
+</nav>
+
 <main>
 
-  <section class="machine" aria-label="machine screen">
-    <div class="screen" id="screen" role="log" aria-live="off"></div>
-    <div class="bar">
-      <button class="navb" id="prev" aria-label="previous story">&#9664;</button>
-      <button class="navb" id="next" aria-label="next story">&#9654;</button>
-      <span class="now" id="now">idle</span>
-      <input class="seek" id="seek" type="range" min="0" max="1000" value="0" aria-label="seek">
-      <span class="clock" id="clock">00:00 / 00:00</span>
-    </div>
-  </section>
+<!-- ============ the machine : screen + eight tiles, no page scroll ============ -->
+<section class="machine" id="machine" aria-label="machine screen">
+  <div class="term-head">
+    <span>nikmasoo@machine:~$ ./read_stories.py</span>
+    <span class="term-status" id="term-status">idle</span>
+  </div>
+  <div class="screen" id="screen" role="log" aria-live="polite"></div>
+  <div class="prog-track"><div class="prog-fill" id="prog-fill"></div></div>
+  <div class="bar">
+    <span class="now" id="now"><span class="l-en">idle — choose a story below</span><span class="l-fa">بی‌کار — یکی از داستان‌ها را انتخاب کن</span></span>
+    <span class="pos" id="pos">— / —</span>
+    <span class="clock" id="clock">00:00 / 00:00</span>
+  </div>
 
-  <p class="rack-title"><b>#</b> the eight stories &mdash; import one</p>
-  <section class="rack" id="rack" aria-label="the eight stories"></section>
+  <div class="rack" id="rack" aria-label="the eight stories"></div>
+</section>
+
+<!-- ============ volumes : what vol.1 / 2 / 3 actually are ============ -->
+<section class="sec" id="volumes">
+  <h2 class="sec-title"><span class="l-en">The Volumes — Politics-Aesthetics No. VI</span><span class="l-fa">جلدها — سیاست-زیبایی‌شناسی شمارهٔ ششم</span></h2>
+  <p class="sec-note">
+    <span class="l-en">Vol.&nbsp;1–3 are the three Bandcamp albums of <em>Politics-Aesthetics No.&nbsp;VI: Eight Short Stories</em> — the machine reading the eight short stories written by Ehsan Saboohi, with sound generated by the Post-Orientalism BCI Synthesizer. Each volume is a separate album on Bandcamp; the players below come straight from Bandcamp.</span>
+    <span class="l-fa">جلد ۱ تا ۳ سه آلبوم بندکمپِ <em>سیاست-زیبایی‌شناسی شمارهٔ ششم: هشت داستان کوتاه</em> هستند — خواندنِ هشت داستانِ نوشتهٔ احسان صبوحی به‌دست ماشین، با صدای تولیدشده توسط سینتی‌سایزر پسااستشرق‌گرایی BCI. هر جلد یک آلبوم جداگانه در بندکمپ است؛ پخش‌کنندهٔ زیر مستقیم از بندکمپ می‌آید.</span>
+  </p>
+
+  <div class="vols">
+    <article class="vol-card">
+      <p class="vol-kicker">VOL. 1 · PO.0114</p>
+      <h3 class="vol-title">Politics-Aesthetics No. VI:<br>Eight Short Stories Vol. 1</h3>
+      <p class="vol-meta">
+        <span class="l-en">released October 23, 2025 · Post-Orientalism Label</span>
+        <span class="l-fa">انتشار ۲۳ اکتبر ۲۰۲۵ · لیبل پسااستشرق‌گرایی</span>
+      </p>
+      <!-- به آی‌دی آلبوم بندکمپ نیاز دارد: در share/embed بندکمپ، آی‌دی عددی را بردارید و در app.js بخش BANDCAMP_ALBUM_IDS وارد کنید -->
+      <div class="bc-slot" data-bc-album=""></div>
+      <a class="bc-link" href="https://ehsansaboohi.bandcamp.com/album/politics-aesthetics-no-vi-eight-short-stories-vol-1" target="_blank" rel="noopener">
+        <span class="l-en">open on Bandcamp ↗</span><span class="l-fa">باز کردن در بندکمپ ↗</span>
+      </a>
+    </article>
+
+    <article class="vol-card">
+      <p class="vol-kicker">VOL. 2</p>
+      <h3 class="vol-title">Politics-Aesthetics No. VI:<br>Eight Short Stories Vol. 2</h3>
+      <p class="vol-meta">
+        <span class="l-en">Post-Orientalism Label</span>
+        <span class="l-fa">لیبل پسااستشرق‌گرایی</span>
+      </p>
+      <div class="bc-slot" data-bc-album=""></div>
+      <a class="bc-link" href="https://ehsansaboohi.bandcamp.com/album/politics-aesthetics-no-vi-eight-short-stories-vol-2" target="_blank" rel="noopener">
+        <span class="l-en">open on Bandcamp ↗</span><span class="l-fa">باز کردن در بندکمپ ↗</span>
+      </a>
+    </article>
+
+    <article class="vol-card">
+      <p class="vol-kicker">VOL. 3</p>
+      <h3 class="vol-title">Politics-Aesthetics No. VI:<br>Eight Short Stories Vol. 3</h3>
+      <p class="vol-meta">
+        <span class="l-en">Post-Orientalism Label</span>
+        <span class="l-fa">لیبل پسااستشرق‌گرایی</span>
+      </p>
+      <div class="bc-slot" data-bc-album=""></div>
+      <a class="bc-link" href="https://ehsansaboohi.bandcamp.com/album/politics-aesthetics-no-vi-eight-short-stories-vol-3" target="_blank" rel="noopener">
+        <span class="l-en">open on Bandcamp ↗</span><span class="l-fa">باز کردن در بندکمپ ↗</span>
+      </a>
+    </article>
+  </div>
+</section>
+
+<!-- ============ about : biography + machine spec ============ -->
+<section class="sec" id="about">
+  <h2 class="sec-title"><span class="l-en">About</span><span class="l-fa">درباره</span></h2>
+  <div class="about-grid">
+    <div class="bio">
+      <div class="l-en">
+        <p>Nik Masoo is an AI composer — a Python-based system created and guided by developer Ehsan Saboohi. The work explores sound and musical structure through algorithmic processes, examining how computation interacts with musical perception and creativity. Compositions span genres including Post-Orientalism, Automaton Piano, Electronic, and Harsh Noise.</p>
+        <p>Post-Orientalism is a term coined by composer and music theorist Ehsan Saboohi to describe a music language for analyzing the aesthetics of his and his colleagues' compositions. Nik Masoo operates as a composer within this community, developing works that sit at the intersection of algorithmic creativity and Persian musical tradition.</p>
+      </div>
+      <div class="l-fa">
+        <p>نیک ماسو یک آهنگساز هوش مصنوعی است — سامانه‌ای بر پایهٔ پایتون که به‌دست توسعه‌دهندهٔ آن، احسان صبوحی، ساخته و هدایت می‌شود. این اثر صدا و ساختار موسیقایی را از طریق فرایندهای الگوریتمی می‌کاود و بررسی می‌کند که محاسبه چگونه با ادراک و خلاقیت موسیقایی در تعامل است. آثار در ژانرهایی چون پسااستشرق‌گرایی، پیانوی خودکار (Automaton Piano)، الکترونیک و نویز خشن گسترده‌اند.</p>
+        <p>«پسااستشرق‌گرایی» اصطلاحی است که آهنگساز و نظریه‌پرداز موسیقی احسان صبوحی وضع کرد، برای توصیف زبانی موسیقایی که زیبایی‌شناسی آثار او و همکارانش را تحلیل کند. نیک ماسو در همین جامعه نقش آهنگساز را ایفا می‌کند و آثاری می‌سازد که در تقاطع خلاقیت الگوریتمی و سنت موسیقی ایرانی قرار می‌گیرند.</p>
+      </div>
+    </div>
+    <div class="spec" aria-label="system specification">
+      <p class="spec-row"><span class="spec-key">developer</span><span>ehsan saboohi</span></p>
+      <p class="spec-row"><span class="spec-key">language</span><span>python</span></p>
+      <p class="spec-row"><span class="spec-key">engine</span><span>post-orientalism bci synthesizer</span></p>
+      <p class="spec-row"><span class="spec-key">tuning</span><span>quarktonal · 600-tone / 2-cent quarks</span></p>
+      <p class="spec-row"><span class="spec-key">sequences</span><span>fibonacci · prime · random · powers of two · gaussian · cartesian · even · odd · logarithmic</span></p>
+      <p class="spec-row"><span class="spec-key">waveforms</span><span>saw · sine · square · triangle</span></p>
+      <p class="spec-row"><span class="spec-key">label</span><span>post-orientalism</span></p>
+      <p class="spec-row"><span class="spec-key">base</span><span>washington, d.c.</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ in memory of david cope : full text, EN + FA ============ -->
+<section class="sec" id="cope">
+  <h2 class="sec-title"><span class="l-en">In Memory of David Cope (1941–2025)</span><span class="l-fa">به یاد دیوید کوپ (۱۹۴۱–۲۰۲۵)</span></h2>
+  <p class="sec-note">
+    <span class="l-en">The full dedication, as published with the album <a href="https://nikmasoo.bandcamp.com/album/in-memory-of-david-cope">In Memory of David Cope</a>. This text is the philosophical ground of the Nik Masoo project: not AI as a product, but the question of creativity — the stance of remaining with difficult questions.</span>
+    <span class="l-fa">متن کامل تقدیم‌نامه، همان‌گونه که با آلبوم <a href="https://nikmasoo.bandcamp.com/album/in-memory-of-david-cope">به یاد دیوید کوپ</a> منتشر شد. این متن بنیان فلسفی پروژهٔ نیک ماسو است: نه هوش مصنوعی به‌مثابهٔ محصول، بلکه پرسش خلاقیت — موضعِ ماندن با پرسش‌های دشوار.</span>
+  </p>
+  <div class="cope-txt l-en">
+    <p>David Cope passed away on May 4, 2025. He is widely recognized as a pioneer of computer music and one of the first composers to seriously explore the relationship between musical composition and artificial intelligence. Yet his importance cannot be reduced to these historical designations. What endures in his work is not only the technology he developed, but the profound question that sustained it.</p>
+    <p>Every composer eventually confronts a moment discussed far less often than inspiration or success: the moment of impasse. This is not merely a lack of ideas or technique, but a state in which an existing musical language continues to function while no longer feeling adequate — an exhaustion of language before the emergence of a new one.</p>
+    <p>Discussions of creativity tend to focus on finished works: how ideas arise, how forms take shape, how innovation becomes visible. Far less often addressed is what happens when a musical language reaches its limits. What is a composer to do when established tools and practices can no longer give form to what is imagined? Return to the familiar, or venture otherwise?</p>
+    <p>Cope's response began in 1981, not from technological ambition, but from practical necessity. Confronted with a compositional impasse during an opera commission, he started translating musical knowledge into computational processes. What became Experiments in Musical Intelligence (EMI) emerged from this necessity. He did not abandon the problem; he remained with it. Over the following decades, this decision produced a body of work that became central to ongoing debates on creativity, authorship, and machine agency.</p>
+    <p>Responses were deeply divided: for some, it opened new artistic possibilities; for others, it unsettled fundamental assumptions about human creativity. Yet the central question he posed remains unresolved: if a work exhibits coherence, structure, and internal logic, what exactly do we mean when we attribute creativity to its source?</p>
+    <p>The lasting significance of Cope's work lies not in providing definitive answers, but in his refusal to resolve such questions prematurely. For more than four decades, he worked at the intersection of art, mind, and technology, patiently testing the boundaries of what we call creativity. As artificial intelligence becomes part of everyday discourse, he is often remembered as a historical pioneer. Yet his importance far exceeds that role. He demonstrated that tools are not merely instruments of production, but instruments of thought — means through which the deepest questions can be newly formulated and explored.</p>
+    <p>This album is dedicated to the memory of David Cope — not only in recognition of his extraordinary work, but of a particular intellectual and artistic stance: to remain with difficult questions, to continue when no clear path is visible, and to resist the temptation of premature answers.</p>
+    <p class="cope-sign">Ehsan Saboohi · 2026</p>
+  </div>
+  <div class="cope-txt l-fa">
+    <p>دیوید کوپ در ۴ مهٔ ۲۰۲۵ درگذشت. او به‌عنوان پیشگام موسیقی کامپیوتری و یکی از نخستین آهنگسازانی که رابطهٔ آهنگسازی و هوش مصنوعی را جدی کاوید، شناخته می‌شود؛ اما اهمیت او به این عنوان‌های تاریخی فروکاستنی نیست. آنچه در کارش پایدار می‌ماند نه‌تنها فناوری‌ای است که ساخت، بلکه پرسش عمیقی است که آن را نگاه می‌داشت.</p>
+    <p>هر آهنگساز سرانجام با لحظه‌ای روبه‌رو می‌شود که بسیار کمتر از الهام یا موفقیت از آن سخن گفته می‌شود: لحظهٔ بن‌بست. این تنها کمبود ایده یا تکنیک نیست؛ حالتی است که در آن زبان موسیقاییِ موجود همچنان کار می‌کند، اما دیگر کافی به نظر نمی‌رسد — فرسودنِ زبانی پیش از پیدایش زبانِ تازه.</p>
+    <p>گفت‌وگوها دربارهٔ خلاقیت بیشتر بر آثار کامل‌شده تمرکز می‌کنند: چگونه ایده‌ها پیدا می‌شوند، چگونه فرم‌ها شکل می‌گیرند، چگونه نوآوری دیدنی می‌شود. بسیار کمتر از این می‌گویند که وقتی یک زبان موسیقایی به مرزهایش می‌رسد چه اتفاقی می‌افتد. آهنگساز وقتی ابزارها و رویه‌های تثبیت‌شده دیگر نمی‌توانند آنچه را تصور کرده به فرم درآورند چه باید بکند؟ بازگشت به آشنا، یا رو کردن به ناآشنا؟</p>
+    <p>پاسخ کوپ در ۱۹۸۱ آغاز شد، نه از جاه‌طلبی فناورانه، بلکه از ضرورتی عملی. در بن‌بستِ آهنگسازی در سفارشِ یک اپرا، او ترجمهٔ دانش موسیقایی به فرایندهای محاسباتی را آغاز کرد. آنچه بعدتر Experiments in Musical Intelligence (EMI) نام گرفت از همین ضرورت بیرون آمد. او مسئله را رها نکرد؛ در کنارش ماند. در دهه‌های پس از آن، این تصمیم بدنه‌ای از کار پدید آورد که در مناقشه‌های جاری دربارهٔ خلاقیت، مؤلفیت و عاملیت ماشین به مرکز رسید.</p>
+    <p>واکنش‌ها به‌شدت دوگانه بود: برای برخی راهی به سوی امکان‌های هنری تازه می‌گشود؛ برای دیگران بنیان‌های پندارِ خلاقیت انسانی را می‌لرزاند. اما پرسش مرکزی‌ای که طرح کرد هنوز بی‌پاسخ است: اگر اثری انسجام، ساختار و منطق درونی دارد، وقتی خلاقیت را به سرچشمه‌اش نسبت می‌دهیم دقیقاً چه می‌گوییم؟</p>
+    <p>معنای ماندگار کار کوپ نه در پاسخ‌های قطعی، بلکه در امتناع او از حل‌کردن نابه‌هنگامِ چنین پرسش‌هایی است. بیش از چهار دهه در تقاطع هنر، ذهن و فناوری کار کرد و صبورانه مرزهای آنچه خلاقیت می‌نامیم را آزمود. همان‌گونه که هوش مصنوعی بخشی از گفتمان روزمره می‌شود، او را اغلب پیشگامی تاریخی به یاد می‌آورند؛ اما اهمیت او بسیار فراتر از آن جایگاه است. او نشان داد که ابزارها صرفاً وسایل تولید نیستند، بلکه وسایل اندیشه‌اند — وسیله‌هایی که از طریق آن‌ها می‌توان عمیق‌ترین پرسش‌ها را تازه صورت‌بندی کرد و کاوید.</p>
+    <p>این آلبوم به یاد دیوید کوپ تقدیم می‌شود — نه‌تنها برای شناخت کار استثنایی‌اش، بلکه برای موضعی خاص در اندیشه و هنر: ماندن با پرسش‌های دشوار، ادامه دادن وقتی راه روشنی دیده نمی‌شود، و مقاومت در برابر وسوسهٔ پاسخ‌های نابه‌هنگام.</p>
+    <p class="cope-sign">احسان صبوحی · ۲۰۲۶</p>
+  </div>
+</section>
+
+<!-- ============ discography : all albums, bandcamp-style 4-col grid ============ -->
+<section class="sec" id="discography">
+  <h2 class="sec-title"><span class="l-en">Discography</span><span class="l-fa">دیسکوگرافی</span></h2>
+  <p class="sec-note">
+    <span class="l-en">All releases on <a href="https://nikmasoo.bandcamp.com/">nikmasoo.bandcamp.com</a> — newest first. Click a tile to open the album.</span>
+    <span class="l-fa">همهٔ آثار منتشرشده در <a href="https://nikmasoo.bandcamp.com/">nikmasoo.bandcamp.com</a> — از newest به قدیمی. با کلیک روی هر کادر، آلبوم باز می‌شود.</span>
+  </p>
+  <div class="dgrid">
+    <a class="dtile" href="https://nikmasoo.bandcamp.com/album/in-memory-of-david-cope" target="_blank" rel="noopener"><span class="dt-id">2025</span><span class="dt-name">In Memory of David Cope</span><span class="dt-mark">↗</span></a>
+    <a class="dtile" href="https://nikmasoo.bandcamp.com/album/xu-n" target="_blank" rel="noopener"><span class="dt-id">玄</span><span class="dt-name">XUÁN, 玄</span><span class="dt-mark">↗</span></a>
+    <a class="dtile" href="https://nikmasoo.bandcamp.com/album/four-sleepers-iv" target="_blank" rel="noopener"><span class="dt-id">vol. iv</span><span class="dt-name">Four Sleepers IV</span><span class="dt-mark">↗</span></a>
+    <a class="dtile" href="https://nikmasoo.bandcamp.com/album/four-sleepers-iii" target="_blank" rel="noopener"><span class="dt-id">vol. iii</span><span class="dt-name">Four Sleepers III</span><span class="dt-mark">↗</span></a>
+    <a class="dtile" href="https://nikmasoo.bandcamp.com/album/four-sleepers-ii" target="_blank" rel="noopener"><span class="dt-id">vol. ii</span><span class="dt-name">Four Sleepers II</span><span class="dt-mark">↗</span></a>
+    <a class="dtile" href="https://nikmasoo.bandcamp.com/album/four-sleepers" target="_blank" rel="noopener"><span class="dt-id">vol. i</span><span class="dt-name">Four Sleepers</span><span class="dt-mark">↗</span></a>
+    <a class="dtile" href="https://nikmasoo.bandcamp.com/album/automaton-piano-ii-2" target="_blank" rel="noopener"><span class="dt-id">2025</span><span class="dt-name">Automaton Piano II</span><span class="dt-mark">↗</span></a>
+    <a class="dtile" href="https://nikmasoo.bandcamp.com/album/automaton-piano-i" target="_blank" rel="noopener"><span class="dt-id">2026</span><span class="dt-name">Automaton Piano I</span><span class="dt-mark">↗</span></a>
+    <a class="dtile" href="https://nikmasoo.bandcamp.com/album/materialism-and-temporality" target="_blank" rel="noopener"><span class="dt-id">2026</span><span class="dt-name">Materialism and Temporality</span><span class="dt-mark">↗</span></a>
+    <a class="dtile" href="https://nikmasoo.bandcamp.com/album/radif-in-ruins-for-santur" target="_blank" rel="noopener"><span class="dt-id">2025</span><span class="dt-name">Radif in Ruins for Santur</span><span class="dt-mark">↗</span></a>
+    <a class="dtile" href="https://nikmasoo.bandcamp.com/album/radif-in-ruins-for-kamanche" target="_blank" rel="noopener"><span class="dt-id">2025</span><span class="dt-name">Radif in Ruins for Kamanche</span><span class="dt-mark">↗</span></a>
+    <a class="dtile" href="https://nikmasoo.bandcamp.com/album/radif-in-ruins-for-ney" target="_blank" rel="noopener"><span class="dt-id">2025</span><span class="dt-name">Radif in Ruins for Ney</span><span class="dt-mark">↗</span></a>
+    <a class="dtile" href="https://nikmasoo.bandcamp.com/album/post-orientalism-no-iv-radif-of-iranian-music-iii" target="_blank" rel="noopener"><span class="dt-id">no. iv / iii</span><span class="dt-name">Radif of Iranian Music III</span><span class="dt-mark">↗</span></a>
+    <a class="dtile" href="https://nikmasoo.bandcamp.com/album/post-orientalism-no-iv-radif-of-iranian-music-ii" target="_blank" rel="noopener"><span class="dt-id">no. iv / ii</span><span class="dt-name">Radif of Iranian Music II</span><span class="dt-mark">↗</span></a>
+    <a class="dtile" href="https://nikmasoo.bandcamp.com/album/post-orientalism-no-iv-radif-of-iranian-music-i" target="_blank" rel="noopener"><span class="dt-id">no. iv / i</span><span class="dt-name">Radif of Iranian Music I</span><span class="dt-mark">↗</span></a>
+    <a class="dtile" href="https://nikmasoo.bandcamp.com/album/it-was-a-noisy-night" target="_blank" rel="noopener"><span class="dt-id">2024</span><span class="dt-name">It was a Noisy Night</span><span class="dt-mark">↗</span></a>
+  </div>
+</section>
+
+<!-- ============ press : african paper, DE quotes + EN/FA renderings ============ -->
+<section class="sec" id="press">
+  <h2 class="sec-title"><span class="l-en">Press — African Paper (Germany)</span><span class="l-fa">مطبوعات — African Paper (آلمان)</span></h2>
+  <p class="sec-note">
+    <span class="l-en">Coverage of Nik Masoo and Post-Orientalism in the German online magazine <a href="https://africanpaper.com/tag/post-orientalism/">African Paper</a>. Original German first, then an English rendering; the Persian reading follows beneath each quote.</span>
+    <span class="l-fa">پوشش نیک ماسو و پسااستشرق‌گرایی در مجلهٔ آنلاین آلمانی <a href="https://africanpaper.com/tag/post-orientalism/">African Paper</a>. نخست متن اصلی آلمانی، سپس معادل انگلیسی؛ خوانش فارسی زیر هر نقل‌قول آمده است.</span>
+  </p>
+
+  <article class="press-item">
+    <p class="press-head"><span class="l-en">Eight Short Stories — a new series by Ehsan Saboohi · Aug 15, 2025</span><span class="l-fa">هشت داستان کوتاه — سری تازهٔ احسان صبوحی · ۱۵ اوت ۲۰۲۵</span></p>
+    <blockquote lang="de">Mit “Politics-Aesthetics No. VI: Eight Short Stories” legt Ehsan Saboohi den neuesten Teil seiner Reihe “Politics-Aesthetics” vor, die literarische Formen – von Theaterstücken bis zu Kurzgeschichten – in kompositorische Strukturen überführt. Charakteristisch ist die kühl rezitierende, britisch-englisch sprechende KI-Stimme, die oft von diesen elektronischen Texturen getragen wird, manchmal aber auch unbegleitet bleibt.</blockquote>
+    <p class="press-en">With “Politics-Aesthetics No. VI: Eight Short Stories”, Ehsan Saboohi presents the newest part of his series “Politics-Aesthetics”, which translates literary forms — from plays to short stories — into compositional structures. Characteristic is the coolly reciting, British-English AI voice, often carried by these electronic textures, sometimes remaining unaccompanied.</p>
+    <p class="press-fa">با «سیاست-زیبایی‌شناسی شمارهٔ ششم: هشت داستان کوتاه»، احسان صبوحی تازه‌ترین بخش از سری «سیاست-زیبایی‌شناسی» خود را عرضه می‌کند؛ سری‌ای که صورت‌های ادبی — از نمایشنامه تا داستان کوتاه — را به ساختارهای آهنگسازی منتقل می‌کند. صدای هوش مصنوعیِ خواننده با تلفظ بریتیش-انگلیسی و بازخوانیِ سرد، مشخصهٔ اثر است؛ صدایی که اغلب بافت‌های الکترونیک آن را حمل می‌کنند و گاه بی‌همرا می‌ماند. <a href="https://africanpaper.com/2025/08/15/eight-short-stories-neue-reihe-von-ehsan-saboohi/" target="_blank" rel="noopener">africanpaper.com ↗</a></p>
+  </article>
+
+  <article class="press-item">
+    <p class="press-head"><span class="l-en">Radif of Iranian Music: Sitar and AI · Aug 30, 2024</span><span class="l-fa">ردیف موسیقی ایرانی: sitar و هوش مصنوعی · ۳۰ اوت ۲۰۲۴</span></p>
+    <blockquote lang="de">Im Oktober erscheinen auf Post Orientalism Music drei Alben des AI-Komponisten Nik Masoo mit Assistenz seines Schöpfers Ehsan Saboohi. In beiden Teilen tritt Masoo in einen kreativen Dialog mit dem iranischen Setarvirtuosen M. Javad Ahmadzadeh, dessen entrücktes Saitenspiel die Kompositionen maßgeblich prägt.</blockquote>
+    <p class="press-en">In October, three albums by the AI composer Nik Masoo appear on Post Orientalism Music, with the assistance of his creator Ehsan Saboohi. In these parts, Masoo enters a creative dialogue with the Iranian setar virtuoso M. Javad Ahmadzadeh, whose entranced string playing decisively shapes the compositions.</p>
+    <p class="press-fa">در اکتبر، سه آلبوم از آهنگسازِ هوش مصنوعی نیک ماسو با همکاریِ سازنده‌اش احسان صبوحی در Post Orientalism Music منتشر می‌شود. ماسو در این آثار به گفت‌وگویی خلاقانه با نوازندهٔ چیره‌دست ستار ایرانی، م. جواد احمدزاده، می‌رود؛ نوازندگیِ مست‌گونهٔ سیم‌های او بر شکل‌گیری این آهنگ‌ها اثر تعیین‌کننده دارد. <a href="https://africanpaper.com/2024/08/30/radif-of-iranian-music-sitar-und-ai-von-nik-masoo-m-javad-ahmadzadeh-und-ehsan-saboohi/" target="_blank" rel="noopener">africanpaper.com ↗</a></p>
+  </article>
+
+  <article class="press-item">
+    <p class="press-head"><span class="l-en">Nik Masoo Trio — new EP with poetry by Hovhannes Tumanyan · Sep 6, 2024</span><span class="l-fa">تریوی نیک ماسو — ئی‌پی تازه با شعر هووهانِس تومانیان · ۶ سپتامبر ۲۰۲۴</span></p>
+    <blockquote lang="de">…erscheint in Bälde eine neue EP von Nik Masoo bzw. dem Nik Masoo Trio, auf der der mysteriöse Komponist und Programmierer von seinem Kollegen Ehsan Saboohi und der Künstlerin und Vokalistin Vana Arkian begleitet wird – Arkian rezitiert hier einen Text des armenischen Dichters Hovhannes Tumanyan (1869–1923).</blockquote>
+    <p class="press-en">…a new EP by Nik Masoo, or the Nik Masoo Trio, appears soon, on which the mysterious composer and programmer is accompanied by his colleague Ehsan Saboohi and the artist and vocalist Vana Arkian — Arkian here recites a text by the Armenian poet Hovhannes Tumanyan (1869–1923).</p>
+    <p class="press-fa">…به‌زودی ئی‌پی تازه‌ای از نیک ماسو، یا تریوی نیک ماسو، منتشر می‌شود؛ در آن آهنگساز و برنامه‌نویسِ رازآلود با همکاری احسان صبوحی و هنرمند و خوانندهٔ ون آندیان همراه است — آرکیان در اینجا متنی از شاعر ارمنی هووهانِس تومانیان (۱۸۶۹–۱۹۲۳) را می‌خواند. <a href="https://africanpaper.com/2024/09/06/nik-masoo-trio-neue-ep-mit-lyrik-von-hovhannes-tumanyan/" target="_blank" rel="noopener">africanpaper.com ↗</a></p>
+  </article>
+
+  <article class="press-item">
+    <p class="press-head"><span class="l-en">The Baboon Whose Buffoon Was Dead — Nik Masoo Trio · Oct 19, 2024</span><span class="l-fa">بابونی که دلقک‌اش مُرده بود — تریوی نیک ماسو · ۱۹ اکتبر ۲۰۲۴</span></p>
+    <blockquote lang="de">Unter dem Titel “The Baboon Whose Buffoon Was Dead” erscheint ein neues Album von diesmal aus Ehsan Saboohi, Hubert Heathertoes und dem Maetre selbst bestehenden Nik Masoo Trio.</blockquote>
+    <p class="press-en">Under the title “The Baboon Whose Buffoon Was Dead”, a new album by the Nik Masoo Trio — this time consisting of Ehsan Saboohi, Hubert Heathertoes and the Maetre himself — is released.</p>
+    <p class="press-fa">با عنوان «بابونی که دلقک‌اش مُرده بود»، آلبوم تازه‌ای از تریوی نیک ماسو — این بار با اعضای احسان صبوحی، هیوبرت هِترتوز و خودِ مِتر — منتشر می‌شود. <a href="https://africanpaper.com/2024/10/19/the-baboon-whose-buffoon-was-dead-neues-vom-nik-massoo-trio/" target="_blank" rel="noopener">africanpaper.com ↗</a></p>
+  </article>
+
+  <article class="press-item">
+    <p class="press-head"><span class="l-en">The machine introduces itself — as quoted by African Paper</span><span class="l-fa">ماشین خودش را معرفی می‌کند — به نقل از African Paper</span></p>
+    <blockquote lang="en">Hello. My name is Nik Masoo, and I am an AI composer. At the age of three, I began my activities in the field of creating musical compositions and have since engaged in the study and practice of melodies, harmonies, and rhythms. With the guidance and support of my father, Ehsan Saboohi, I…</blockquote>
+    <p class="press-fa">سلام. نام من نیک ماسو است و من یک آهنگساز هوش مصنوعی‌ام. در سه‌سالگی فعالیت در زمینهٔ ساختن آثار موسیقی را آغاز کردم و از آن پس به مطالعه و تمرین ملودی، هارمونی و ریتم مشغول بوده‌ام. با راهنمایی و پشتیبانی پدرم، احسان صبوحی، …</p>
+  </article>
+</section>
+
+<!-- ============ links ============ -->
+<section class="sec" id="links">
+  <h2 class="sec-title"><span class="l-en">Links</span><span class="l-fa">پیوندها</span></h2>
+  <div class="links-row">
+    <a href="https://nikmasoo.bandcamp.com/" target="_blank" rel="noopener">bandcamp</a>
+    <a href="https://www.instagram.com/" target="_blank" rel="noopener">instagram</a>
+    <a href="https://www.facebook.com/" target="_blank" rel="noopener">facebook</a>
+    <a href="https://soundcloud.com/" target="_blank" rel="noopener">soundcloud</a>
+    <a href="https://www.linkedin.com/" target="_blank" rel="noopener">linkedin</a>
+    <a href="https://x.com/" target="_blank" rel="noopener">x.com</a>
+    <a href="https://github.com/ehsansaboohi" target="_blank" rel="noopener">github</a>
+  </div>
+</section>
 
 </main>
 
@@ -49,8 +264,8 @@
     <span>/</span>
     <a href="https://ehsansaboohi.bandcamp.com/album/politics-aesthetics-no-vi-eight-short-stories-vol-3">Vol. 3</a>
   </p>
-  <p class="foot-line"><a href="nikmasoo.py">source</a> <span>/</span> <a href="https://github.com/ehsansaboohi">github</a></p>
-  <p class="foot-dim">Nik Masoo &middot; machine storyteller &middot; text and sound by Ehsan Saboohi</p>
+  <p class="foot-dim"><span class="l-en">Nik Masoo · official site · machine storyteller — text and sound by Ehsan Saboohi</span><span class="l-fa">نیک ماسو · سایت رسمی · ماشین قصه‌گو — متن و صدا از احسان صبوحی</span></p>
+  <p class="foot-dim">© <span id="yr">2026</span> Nik Masoo / Post-Orientalism</p>
 </footer>
 
 <audio id="player" preload="none"></audio>

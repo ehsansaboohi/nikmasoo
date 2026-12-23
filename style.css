@@ -1,18 +1,19 @@
-/* NIK MASOO — the site is the source code.
-   Same machine palette, but the page borrows Python's own grammar:
-   the REPL prompt, # comments, docstrings, .py file tabs. */
+/* NIK MASOO — official site.
+   Composition borrowed from the Bandcamp page: black header band, tab strip,
+   tight square tiles on a dark ground. The type stays terminal: mono, prompts,
+   status lines — structure, not costume. */
 
 :root{
-  --bg:      #26251f;
-  --screen:  #1d1c17;
-  --fg:      #ddd5c4;
+  --bg:      #26251f;   /* warm studio grey */
+  --band:    #121210;   /* the black bandcamp header */
+  --screen:  #1c1b17;
+  --fg:      #ddd5c4;   /* cream */
   --cur-bg:  #37352c;
-  --cur-fg:  #f3ecdc;
-  --green:   #6fb99a;
-  --amber:   #d8b878;   /* docstrings & strings */
+  --green:   #6fb99a;   /* the machine's green */
   --dim:     #8a8371;
   --rule:    #3a3830;
   --mono: "JetBrains Mono","Cascadia Code","SFMono-Regular",Consolas,"DejaVu Sans Mono",Menlo,"Courier New",monospace;
+  --fa: "Vazirmatn","Tahoma",sans-serif;
 }
 
 *{box-sizing:border-box}
@@ -22,90 +23,141 @@ body{
   background:var(--bg);
   color:var(--fg);
   font-family:var(--mono);
-  font-size:14px;
-  line-height:1.6;
+  font-size:15px;
+  line-height:1.5;
   -webkit-font-smoothing:antialiased;
-  padding:0 24px 72px;
   max-width:1100px;
   margin:0 auto;
+  padding:0 20px 60px;
   position:relative;
 }
 
-/* faint grain, the machine's skin */
+/* grain — the same skin as the logo */
 body::before{
   content:"";
   position:fixed;
   inset:0;
   z-index:0;
   pointer-events:none;
-  opacity:.22;
+  opacity:.28;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
 }
-
 body > *{position:relative;z-index:1}
-
-::selection{background:var(--green);color:var(--bg)}
 
 a{color:var(--green);text-decoration:none;border-bottom:1px solid transparent}
 a:hover{border-bottom-color:var(--green)}
-a:focus-visible,button:focus-visible{outline:1px solid var(--green);outline-offset:3px}
 
-/* ------------------------------ masthead ------------------------------ */
+/* ---------- FA / EN switch ---------- */
+
+body:not(.fa) .l-fa{display:none}
+body.fa    .l-en{display:none}
+body.fa{font-family:var(--fa)}
+body.fa .spec,body.fa .term-head,body.fa .bar,body.fa .dt-id,body.fa .cov-id{font-family:var(--mono)}
+
+/* ---------- masthead : the black bandcamp-style header ---------- */
 
 .masthead{
-  padding:64px 0 40px;
+  background:var(--band);
+  margin:0 -20px;
+  padding:44px 24px 34px;
+  text-align:center;
   border-bottom:1px solid var(--rule);
-  margin-bottom:40px;
-  display:grid;
-  grid-template-columns:auto 1fr;
-  gap:36px;
-  align-items:end;
 }
 
 .logo{
   display:block;
-  width:132px;
-  max-width:36vw;
+  width:150px;
   height:auto;
-  border:1px solid var(--rule);
+  margin:0 auto 20px;
 }
 
-.brand{
-  margin:0 0 14px;
-  font-size:clamp(30px,5.4vw,46px);
-  font-weight:300;
-  letter-spacing:-.02em;
-  line-height:1.05;
-  color:var(--fg);
-}
-.brand .prompt{color:var(--green);font-weight:700;margin-right:.35em}
-.brand .dot{color:var(--green)}
-
-.statement{
+.head-title{
   margin:0;
-  max-width:52ch;
-  color:var(--amber);
-  font-size:13px;
-  font-style:italic;
-  line-height:1.9;
+  font-size:clamp(30px,6vw,52px);
+  font-weight:800;
+  letter-spacing:.04em;
+  color:#f3ecdc;
+  line-height:1.05;
 }
-.statement .tri{color:var(--dim);font-style:normal}
-.statement a{font-style:normal}
 
-/* --------------------------- the machine ------------------------------ */
+.head-sub{
+  margin:14px 0 0;
+  color:var(--dim);
+  font-size:13px;
+  line-height:1.9;
+  letter-spacing:.02em;
+}
+.head-sub a{color:var(--green)}
+
+/* ---------- tab strip ---------- */
+
+.strip{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:2px;
+  background:var(--band);
+  margin:0 -20px;
+  padding:0 12px;
+  border-bottom:1px solid var(--rule);
+  position:sticky;
+  top:0;
+  z-index:5;
+}
+
+.strip a{
+  display:block;
+  padding:11px 13px;
+  font-size:11.5px;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--dim);
+  border-bottom:2px solid transparent;
+}
+
+.strip a:hover{color:var(--fg);border-bottom-color:var(--dim)}
+
+.lang-btn{
+  margin-left:auto;
+  font-family:var(--mono);
+  font-size:11.5px;
+  letter-spacing:.14em;
+  background:transparent;
+  border:1px solid var(--rule);
+  color:var(--green);
+  padding:6px 12px;
+  margin-right:6px;
+  cursor:pointer;
+}
+.lang-btn:hover{border-color:var(--green)}
+
+/* ---------- the machine ---------- */
 
 .machine{
   border:1px solid var(--rule);
   background:var(--screen);
-  margin-bottom:52px;
+  margin-top:34px;
 }
 
+.term-head{
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  padding:8px 16px;
+  font-size:11px;
+  letter-spacing:.1em;
+  color:var(--dim);
+  border-bottom:1px solid var(--rule);
+  background:var(--band);
+}
+.term-status{color:var(--green)}
+
 .screen{
-  height:clamp(300px,50vh,560px);
+  height:clamp(220px,38vh,420px);
   overflow-y:auto;
   overflow-x:hidden;
-  padding:20px 24px;
-  font-size:13.5px;
+  padding:16px 20px;
+  font-size:13px;
   line-height:1.62;
   scrollbar-width:thin;
   scrollbar-color:var(--rule) transparent;
@@ -113,209 +165,237 @@ a:focus-visible,button:focus-visible{outline:1px solid var(--green);outline-offs
 .screen::-webkit-scrollbar{width:8px}
 .screen::-webkit-scrollbar-thumb{background:var(--rule)}
 
-.ln{
-  white-space:pre-wrap;
-  overflow-wrap:break-word;
-  color:var(--fg);
-  padding:1px 8px;
-  margin:0 -8px;
-  border-left:2px solid transparent;
-}
+.ln{white-space:pre-wrap;overflow-wrap:break-word;color:var(--fg)}
 .ln.code{color:var(--green);opacity:.92}
-.ln.idle{color:var(--dim)}
-.ln.eof{color:var(--green);font-weight:700;letter-spacing:.2em;margin-top:8px}
+.screen .idle{color:var(--dim)}
+/* no highlight line: the reading position is the progress bar only */
 
-.ln.cur{
-  background:var(--cur-bg);
-  border-left-color:var(--green);
-  color:var(--cur-fg);
-  font-weight:700;
-}
+.prog-track{height:2px;background:var(--rule)}
+.prog-fill{height:100%;width:0;background:var(--green);transition:width .4s linear}
 
 .bar{
   display:flex;
-  align-items:center;
+  justify-content:space-between;
   gap:14px;
+  align-items:baseline;
   border-top:1px solid var(--rule);
-  padding:10px 18px;
+  padding:8px 16px;
   font-size:10.5px;
-  letter-spacing:.14em;
+  letter-spacing:.12em;
   text-transform:uppercase;
   color:var(--dim);
 }
-
-.navb{
-  background:none;
-  border:1px solid var(--rule);
-  color:var(--green);
-  font:inherit;
-  width:30px;
-  height:24px;
-  cursor:pointer;
-  flex:none;
-}
-.navb:hover{border-color:var(--green)}
-
-.now{color:var(--green);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.now{color:var(--green)}
 .now.dead{color:var(--dim)}
 
-.clock{flex:none;font-variant-numeric:tabular-nums}
-
-.seek{
-  -webkit-appearance:none;appearance:none;
-  flex:2;
-  height:2px;
-  min-width:60px;
-  background:var(--rule);
-  cursor:pointer;
-}
-.seek::-webkit-slider-thumb{
-  -webkit-appearance:none;appearance:none;
-  width:9px;height:9px;
-  background:var(--green);
-  border:none;
-}
-.seek::-moz-range-thumb{
-  width:9px;height:9px;
-  background:var(--green);
-  border:none;border-radius:0;
-}
-
-/* ------------------------- the rack of eight -------------------------- */
-
-.rack-title{
-  font-size:10.5px;
-  letter-spacing:.22em;
-  text-transform:uppercase;
-  color:var(--dim);
-  margin:0 0 18px;
-}
-.rack-title b{color:var(--green);font-weight:400}
+/* ---------- the rack : 4 × 2 square tiles, no page scroll ---------- */
 
 .rack{
   display:grid;
-  grid-template-columns:repeat(auto-fill,minmax(230px,1fr));
-  gap:0 28px;
+  grid-template-columns:repeat(4,1fr);
+  gap:14px;
+  padding:16px;
+  border-top:1px solid var(--rule);
 }
 
-.card{border-top:1px solid var(--rule);padding:14px 0 18px}
+.card{display:flex;flex-direction:column}
 
 .cover{
-  display:block;
-  width:100%;
-  text-align:left;
-  background:none;
-  border:none;
-  border-left:2px solid transparent;
-  color:var(--fg);
-  font:inherit;
-  padding:6px 0 6px 12px;
-  cursor:pointer;
-}
-.cover:hover{border-left-color:var(--green);background:rgba(111,185,154,.05)}
-
-.cov-id{display:block;font-size:10.5px;letter-spacing:.14em;color:var(--dim);margin-bottom:5px}
-.cov-name{display:block;font-size:14.5px;font-weight:700;overflow-wrap:anywhere}
-.cov-mark{display:none}
-
-.under{
+  position:relative;
   display:flex;
-  gap:18px;
-  padding:8px 0 0 14px;
-  font-size:11px;
+  flex-direction:column;
+  justify-content:space-between;
+  aspect-ratio:1/1;
+  width:100%;
+  padding:12px;
+  text-align:left;
+  background:var(--band);
+  border:1px solid var(--rule);
+  color:var(--fg);
+  font-family:var(--mono);
+  cursor:pointer;
+  transition:border-color .15s ease;
+}
+.cover:hover{border-color:var(--green)}
+.cover:focus-visible{outline:1px solid var(--green);outline-offset:3px}
+
+.cov-id{font-size:10px;letter-spacing:.2em;color:var(--green)}
+.cov-name{font-size:12px;line-height:1.4;color:var(--fg);overflow-wrap:anywhere}
+.cov-mark{position:absolute;right:10px;bottom:10px;font-size:10px;color:var(--dim)}
+.cover.dead{border-style:dashed}
+.cover.dead .cov-id{color:var(--dim)}
+
+.under{display:flex;justify-content:space-between;gap:8px;margin-top:8px}
+
+.play,.read{
+  font-family:var(--mono);
+  font-size:10.5px;
   letter-spacing:.12em;
   text-transform:uppercase;
-}
-
-.play{
-  background:none;border:none;
-  color:var(--dim);
-  font:inherit;
-  letter-spacing:inherit;text-transform:inherit;
-  padding:0;
+  background:transparent;
+  border:1px solid var(--rule);
+  color:var(--fg);
+  padding:5px 9px;
   cursor:pointer;
+  transition:all .15s ease;
 }
-.play:hover,.play.on{color:var(--green)}
-
 .read{color:var(--dim)}
-.read:hover{color:var(--green)}
+.play:hover,.read:hover{border-color:var(--green);color:var(--green)}
+.play.on{background:var(--green);border-color:var(--green);color:var(--screen);font-weight:700}
+.play.dead{color:var(--dim);border-style:dashed}
 
-.dead{opacity:.35;cursor:not-allowed;text-decoration:line-through}
+/* ---------- sections ---------- */
 
-/* ------------------------------ footer -------------------------------- */
+.sec{margin-top:60px}
+
+.sec-title{
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:var(--green);
+  margin:0 0 12px;
+  padding-bottom:10px;
+  border-bottom:1px solid var(--rule);
+}
+
+.sec-note{color:var(--dim);font-size:13px;line-height:1.8;margin:0 0 24px;max-width:820px}
+.sec-note em{color:var(--fg);font-style:normal}
+
+/* ---------- volumes ---------- */
+
+.vols{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+
+.vol-card{
+  border:1px solid var(--rule);
+  background:var(--screen);
+  padding:18px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.vol-kicker{margin:0;font-size:10px;letter-spacing:.22em;color:var(--green);text-transform:uppercase}
+.vol-title{margin:0;font-size:15px;line-height:1.4;color:#f3ecdc}
+.vol-meta{margin:0;font-size:11.5px;color:var(--dim);line-height:1.7}
+
+.bc-slot{min-height:0}
+.bc-slot iframe{display:block;border:0}
+.bc-empty{font-size:10.5px;color:var(--dim);border:1px dashed var(--rule);padding:10px;line-height:1.6}
+
+.bc-link{
+  font-size:11px;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  margin-top:auto;
+}
+
+/* ---------- about ---------- */
+
+.about-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:28px;align-items:start}
+
+.bio p{margin:0 0 14px;font-size:14px;line-height:1.8}
+
+.spec{
+  border:1px solid var(--rule);
+  background:var(--screen);
+  padding:16px;
+  font-family:var(--mono);
+  font-size:11.5px;
+}
+.spec-row{display:flex;gap:12px;margin:0 0 10px;line-height:1.6}
+.spec-key{color:var(--green);min-width:88px;flex-shrink:0}
+.spec-row span:last-child{color:var(--fg);overflow-wrap:anywhere}
+
+/* ---------- in memory of cope ---------- */
+
+.cope-txt{max-width:820px}
+.cope-txt p{margin:0 0 16px;font-size:14px;line-height:1.9}
+.cope-sign{color:var(--dim)}
+
+/* ---------- discography : bandcamp-style square grid ---------- */
+
+.dgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+
+.dtile{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  aspect-ratio:1/1;
+  padding:12px;
+  background:var(--band);
+  border:1px solid var(--rule);
+  color:var(--fg);
+  transition:border-color .15s ease;
+}
+.dtile:hover{border-color:var(--green)}
+
+.dt-id{font-size:10px;letter-spacing:.2em;color:var(--green);text-transform:uppercase}
+.dt-name{font-size:12.5px;line-height:1.45;overflow-wrap:anywhere}
+.dt-mark{position:absolute;right:10px;bottom:10px;font-size:10px;color:var(--dim)}
+
+/* ---------- press ---------- */
+
+.press-item{
+  border:1px solid var(--rule);
+  background:var(--screen);
+  padding:18px 20px;
+  margin-bottom:16px;
+  max-width:820px;
+}
+.press-head{margin:0 0 10px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--green)}
+.press-item blockquote{
+  margin:0 0 12px;
+  padding:10px 14px;
+  border-left:2px solid var(--rule);
+  background:var(--band);
+  font-size:13px;
+  line-height:1.75;
+  color:var(--fg);
+}
+.press-en,.press-fa{margin:0 0 8px;font-size:12.5px;line-height:1.8;color:var(--dim)}
+.press-fa{color:var(--fg)}
+
+/* ---------- links ---------- */
+
+.links-row{display:flex;flex-wrap:wrap;gap:10px}
+.links-row a{
+  border:1px solid var(--rule);
+  padding:8px 16px;
+  font-size:11px;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--fg);
+}
+.links-row a:hover{border-color:var(--green);color:var(--green)}
+
+/* ---------- footer ---------- */
 
 footer{
   margin-top:64px;
   padding-top:22px;
   border-top:1px solid var(--rule);
   font-size:11px;
-  letter-spacing:.12em;
-  text-transform:uppercase;
-}
-footer p{margin:0 0 10px}
-.foot-dim{color:var(--dim);text-transform:none;letter-spacing:.02em}
-
-/* --------------------------- story reader ----------------------------- */
-
-.reader{max-width:720px;margin:0 auto}
-
-.kicker{
-  font-size:11px;
-  letter-spacing:.2em;
-  text-transform:lowercase;
-  color:var(--green);
-  margin:56px 0 12px;
-}
-
-.reader h1{
-  font-size:clamp(24px,4vw,34px);
-  font-weight:300;
-  letter-spacing:-.01em;
-  margin:0 0 8px;
-  overflow-wrap:anywhere;
-}
-.reader h1 .ext{color:var(--dim)}
-
-.reader .meta{
-  color:var(--dim);
-  font-size:11px;
-  letter-spacing:.12em;
-  text-transform:uppercase;
-  margin:0 0 40px;
-}
-
-.txt p{
-  margin:0 0 16px;
-  font-size:14px;
-  line-height:1.8;
-}
-
-.txt pre{
-  margin:4px 0 22px;
-  padding:14px 18px;
-  border-left:2px solid var(--green);
-  background:var(--screen);
-  color:var(--green);
-  font-size:12.5px;
-  line-height:1.65;
-  overflow-x:auto;
-}
-
-.reader-foot{
-  margin:52px 0 0;
-  font-size:11px;
   letter-spacing:.14em;
   text-transform:uppercase;
+  color:var(--dim);
+}
+.foot-line{margin:0 0 8px}
+.foot-line span{color:var(--rule);margin:0 6px}
+.foot-dim{margin:14px 0 0;text-transform:none;letter-spacing:0;font-size:11.5px}
+
+/* ---------- responsive : 2-col tiles on small screens ---------- */
+
+@media (max-width:860px){
+  .rack,.dgrid{grid-template-columns:repeat(2,1fr)}
+  .vols{grid-template-columns:1fr}
+  .about-grid{grid-template-columns:1fr}
 }
 
-/* ------------------------------ mobile -------------------------------- */
-
-@media (max-width:640px){
-  body{padding:0 16px 56px}
-  .masthead{grid-template-columns:1fr;gap:20px;padding:44px 0 30px}
-  .logo{width:96px}
-  .screen{height:clamp(260px,44vh,420px);padding:14px 14px;font-size:12.5px}
-  .bar{flex-wrap:wrap;padding:8px 14px}
-  .seek{flex-basis:100%;order:5}
-  .rack{grid-template-columns:1fr;gap:0}
+@media (max-width:560px){
+  body{padding:0 14px 48px;font-size:14px}
+  .masthead{margin:0 -14px;padding:34px 18px 26px}
+  .strip{margin:0 -14px}
+  .screen{height:clamp(200px,34vh,340px);font-size:12px}
+  .rack,.dgrid{gap:10px}
 }
