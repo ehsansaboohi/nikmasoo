@@ -24,6 +24,20 @@ window.NIKMASOO_ALBUMS = [
     "faDesc": "اثری سه‌بخشی با ارجاع به ژوان (玄)؛ مفهومی که در یادداشت آلبوم به‌مثابهٔ ریشهٔ همهٔ رازها و تاریکیِ تاریکی‌ها در اندیشهٔ چین باستان توصیف شده است."
   },
   {
+    "id": "po-147",
+    "title": "Post-Orientalism Anthology: Sonitus Vol. 9",
+    "faTitle": "آنتولوژی پست‌اورینتالیسم: سونیتوس، جلد نهم",
+    "year": "2026",
+    "tracks": "20 tracks",
+    "url": "https://postorientalism.bandcamp.com/album/post-orientalism-anthology-sonitus-vol-9",
+    "image": "https://f4.bcbits.com/img/a1485762511_5.jpg",
+    "bc": "2119922126",
+    "group": "Collaborations & Anthologies",
+    "faGroup": "همکاری‌ها و آنتولوژی‌ها",
+    "desc": "Compilation appearance: Nik Masoo contributes “Sonitus No. 119” (6:50) and “Sonitus No. 120” (6:52).",
+    "faDesc": "مشارکت در آنتولوژی: دو قطعهٔ «Sonitus No. 119» (۶:۵۰) و «Sonitus No. 120» (۶:۵۲)، هر دو ساختهٔ نیک ماسو."
+  },
+  {
     "id": "po-137",
     "title": "Four Sleepers IV",
     "faTitle": "چهار خواب‌رفته، جلد چهارم",
@@ -108,6 +122,34 @@ window.NIKMASOO_ALBUMS = [
     "faDesc": "اثری هشت‌بخشی همراه با یادداشت‌هایی دربارهٔ ماتریالیسم، زمانی‌بودگی و صدا به‌مثابهٔ پراکسیس مادی."
   },
   {
+    "id": "po-103",
+    "title": "Politics-Aesthetics Series: Volume Four",
+    "faTitle": "سیاست-زیبایی‌شناسی: جلد چهارم",
+    "year": "2025",
+    "tracks": "11 tracks",
+    "url": "https://ehsansaboohi.bandcamp.com/album/politics-aesthetics-series-volume-four",
+    "image": "https://f4.bcbits.com/img/a1678813493_5.jpg",
+    "bc": "3838630940",
+    "group": "Collaborations & Anthologies",
+    "faGroup": "همکاری‌ها و آنتولوژی‌ها",
+    "desc": "Remastered edition of The Plays I in the Politics–Aesthetics series. Credits: Nik Masoo — Composer; Ehsan Saboohi — Playwright.",
+    "faDesc": "نسخهٔ باز‌مسترشدهٔ The Plays I از مجموعهٔ سیاست-زیبایی‌شناسی. اعتبارها: نیک ماسو — آهنگساز؛ احسان صبوحی — نمایشنامه‌نویس."
+  },
+  {
+    "id": "po-070",
+    "title": "Post-Orientalism: 2nd Festival of Arts Nowruz — Various Artists",
+    "faTitle": "پست‌اورینتالیسم: دومین جشنوارهٔ هنر نوروز — هنرمندان گوناگون",
+    "year": "2025",
+    "tracks": "19 tracks",
+    "url": "https://postorientalism.bandcamp.com/album/post-orientalism-2nd-festival-of-arts-nowruz-various-artists",
+    "image": "https://f4.bcbits.com/img/a2619564963_5.jpg",
+    "bc": "4264096684",
+    "group": "Collaborations & Anthologies",
+    "faGroup": "همکاری‌ها و آنتولوژی‌ها",
+    "desc": "Compilation appearance: “Nowruz: Things or Event?” (9:59), a Nik Masoo work in this Various Artists collection.",
+    "faDesc": "مشارکت در آنتولوژی: اثر «Nowruz: Things or Event?» به مدت ۹:۵۹، قطعهٔ نیک ماسو در این مجموعهٔ هنرمندان گوناگون."
+  },
+  {
     "id": "po-053",
     "title": "Radif in Ruins for Santur",
     "faTitle": "ردیف در ویرانه‌ها برای سنتور",
@@ -142,6 +184,76 @@ window.NIKMASOO_ALBUMS = [
     "bc": "743783560",
     "desc": "The ney volume of the Radif in Ruins trilogy, presenting seven numbered sections in the project by Nik Masoo and Ehsan Saboohi.",
     "faDesc": "جلد نی از سه‌گانهٔ ردیف در ویرانه‌ها؛ شامل هفت بخش شماره‌گذاری‌شده در پروژهٔ نیک ماسو و احسان صبوحی."
+  },
+  {
+    "id": "po-049",
+    "title": "Politics-Aesthetics No. V: Sonus Autonomy II",
+    "faTitle": "سیاست-زیبایی‌شناسی شمارهٔ پنجم: خودآیینی آوا، جلد دوم",
+    "year": "2025",
+    "tracks": "4 tracks",
+    "url": "https://ehsansaboohi.bandcamp.com/album/politics-aesthetics-no-v-sonus-autonomy-ii",
+    "image": "https://f4.bcbits.com/img/a2472934900_5.jpg",
+    "bc": "2703634311",
+    "group": "Collaborations & Anthologies",
+    "faGroup": "همکاری‌ها و آنتولوژی‌ها",
+    "desc": "A 2025 release of live performances of a work first performed by Nik Masoo Trio in 2024. The album credits Nik Masoo as Artificial Intelligence Programmer.",
+    "faDesc": "انتشار ۲۰۲۵ از اجراهای زندهٔ اثری که نخستین بار در ۲۰۲۴ به‌دست تریوی نیک ماسو اجرا شد. در اعتبارهای آلبوم، نیک ماسو با نقش برنامه‌نویس هوش مصنوعی ثبت شده است."
+  },
+  {
+    "id": "po-026",
+    "title": "Nik Masoo Trio: The Baboon Whose Buffoon Was Dead",
+    "faTitle": "تریوی نیک ماسو: بابونی که دلقکش مرده بود",
+    "year": "2024",
+    "tracks": "3 tracks",
+    "url": "https://ehsansaboohi.bandcamp.com/album/nik-masoo-trio-the-baboon-whose-buffoon-was-dead",
+    "image": "https://f4.bcbits.com/img/a2898632872_5.jpg",
+    "bc": "2701876111",
+    "group": "Nik Masoo Trio",
+    "faGroup": "تریوی نیک ماسو",
+    "desc": "Nik Masoo Trio — a three-act spoken-word work based on Sādegh Choubak’s story, narrated by Hubert Heathertoes; music by Nik Masoo and Ehsan Saboohi.",
+    "faDesc": "تریوی نیک ماسو — اثری گفتاری در سه پرده بر اساس داستان صادق چوبک؛ با روایت هیوبرت هترتوز و موسیقی نیک ماسو و احسان صبوحی."
+  },
+  {
+    "id": "po-024",
+    "title": "Maro Jan by Nik Masoo Trio",
+    "faTitle": "Maro Jan — تریوی نیک ماسو",
+    "year": "2024",
+    "tracks": "1 track",
+    "url": "https://ehsansaboohi.bandcamp.com/album/maro-jan-by-nik-masoo-trio",
+    "image": "https://f4.bcbits.com/img/a1566305483_5.jpg",
+    "bc": "1599805363",
+    "group": "Nik Masoo Trio",
+    "faGroup": "تریوی نیک ماسو",
+    "desc": "Nik Masoo Trio — an electroacoustic spoken-word setting of Hovhannes Tumanyan’s “Maro,” narrated by Vana Arkian; music by Nik Masoo and Ehsan Saboohi.",
+    "faDesc": "تریوی نیک ماسو — بازآفرینی گفتاری-الکتروآکوستیک شعر «مارو» هووهانس تومانیان؛ با روایت وانا آرکیان و موسیقی نیک ماسو و احسان صبوحی."
+  },
+  {
+    "id": "po-023",
+    "title": "NIK Masoo Trio",
+    "faTitle": "NIK Masoo Trio",
+    "year": "2024",
+    "tracks": "1 track",
+    "url": "https://ehsansaboohi.bandcamp.com/album/nik-masoo-trio",
+    "image": "https://f4.bcbits.com/img/a3922562566_5.jpg",
+    "bc": "3963366974",
+    "group": "Nik Masoo Trio",
+    "faGroup": "تریوی نیک ماسو",
+    "desc": "Nik Masoo Trio — an electroacoustic spoken-word setting of Hovhannes Tumanyan’s “Akhtamar,” narrated by Vana Arkian; music by Nik Masoo and Ehsan Saboohi.",
+    "faDesc": "تریوی نیک ماسو — بازآفرینی گفتاری-الکتروآکوستیک شعر «آختامار» هووهانس تومانیان؛ با روایت وانا آرکیان و موسیقی نیک ماسو و احسان صبوحی."
+  },
+  {
+    "id": "po-008",
+    "title": "Post-Orientalism Music Anthology Vol. 1",
+    "faTitle": "آنتولوژی موسیقی پست‌اورینتالیسم، جلد اول",
+    "year": "2024",
+    "tracks": "7 tracks",
+    "url": "https://postorientalism.bandcamp.com/album/post-orientalism-music-anthology-vol-1",
+    "image": "https://f4.bcbits.com/img/a3000266306_5.jpg",
+    "bc": "2035993805",
+    "group": "Collaborations & Anthologies",
+    "faGroup": "همکاری‌ها و آنتولوژی‌ها",
+    "desc": "Compilation appearance: Nik Masoo’s “Installation IX” (1:32) is track 6 of this seven-track anthology.",
+    "faDesc": "مشارکت در آنتولوژی: قطعهٔ «Installation IX» از نیک ماسو (۱:۳۲)، قطعهٔ ششم این مجموعهٔ هفت‌بخشی است."
   },
   {
     "id": "po-018",
@@ -190,5 +302,19 @@ window.NIKMASOO_ALBUMS = [
     "bc": "4169138382",
     "desc": "A 24-track composition by Nik Masoo whose track titles identify a sequence of frequencies from 32.10 Hz to 62.38 Hz.",
     "faDesc": "آهنگسازی بیست‌وچهاربخشی نیک ماسو که عنوان قطعه‌های آن توالی‌ای از فرکانس‌های ۳۲٫۱۰ تا ۶۲٫۳۸ هرتز را مشخص می‌کند."
+  },
+  {
+    "id": "festival-nowruz-v2-2024",
+    "title": "Post-Orientalism – 1st Festival of Arts Nowruz Vol. 2",
+    "faTitle": "پست‌اورینتالیسم — نخستین جشنوارهٔ هنر نوروز، جلد دوم",
+    "year": "2024",
+    "tracks": "7 tracks",
+    "url": "https://ehsansaboohi.bandcamp.com/album/post-orientalism-1st-festival-of-arts-nowruz-vol-2",
+    "image": "https://f4.bcbits.com/img/a0601628673_10.jpg",
+    "bc": null,
+    "group": "Collaborations & Anthologies",
+    "faGroup": "همکاری‌ها و آنتولوژی‌ها",
+    "desc": "Compilation appearance: two Nik Masoo works, “White Chrysanthemums No. 1” (1:12) and “White Chrysanthemums No. 2” (1:42).",
+    "faDesc": "مشارکت در آنتولوژی: دو اثر نیک ماسو، «White Chrysanthemums No. 1» (۱:۱۲) و «White Chrysanthemums No. 2» (۱:۴۲)."
   }
 ];

@@ -8,9 +8,10 @@
   if(grid){
     grid.innerHTML = albums.map((a,i)=>`<article class="release-card" data-year="${a.year}">
       <a class="release-cover" href="${a.url}" target="_blank" rel="noopener"><img src="${a.image}" alt="${(fa?a.faTitle:a.title).replace(/"/g,'&quot;')} album cover" loading="lazy" onerror="if(!this.dataset.fallback){this.dataset.fallback='1';this.src=this.src.replace('_5.jpg','_10.jpg')}else{this.style.visibility='hidden'}"><span class="release-year">${a.year}</span></a>
-      <div class="release-info"><h3>${fa?a.faTitle:a.title}</h3><p class="release-meta">${a.year} · ${a.tracks}</p><p class="release-desc">${fa?a.faDesc:a.desc}</p>
-      <div class="release-actions"><button class="player-toggle" type="button" data-album="${i}" aria-expanded="false">▶ ${labels.listen}</button><a class="album-link" href="${a.url}" target="_blank" rel="noopener">${labels.album} ↗</a></div>
-      <div class="album-embed" id="album-embed-${i}"><iframe title="Bandcamp player — ${a.title}" loading="lazy" allow="autoplay" src="https://bandcamp.com/EmbeddedPlayer/album=${a.bc}/size=large/bgcol=F4F1EB/linkcol=BD5037/tracklist=false/artwork=small/transparent=true/"></iframe></div></div></article>`).join('');
+      <div class="release-info"><h3>${fa?a.faTitle:a.title}</h3><p class="release-meta">${a.year} · ${a.tracks}${a.group ? ' · ' + (fa?a.faGroup:a.group) : ''}</p><p class="release-desc">${fa?a.faDesc:a.desc}</p>
+      <div class="release-actions">${a.bc ? `<button class="player-toggle" type="button" data-album="${i}" aria-expanded="false">▶ ${labels.listen}</button>` : ''}<a class="album-link" href="${a.url}" target="_blank" rel="noopener">${labels.album} ↗</a></div>
+      ${a.bc ? `<div class="album-embed" id="album-embed-${i}"><iframe title="Bandcamp player — ${a.title}" loading="lazy" allow="autoplay" src="https://bandcamp.com/EmbeddedPlayer/album=${a.bc}/size=large/bgcol=F4F1EB/linkcol=BD5037/tracklist=false/artwork=small/transparent=true/"></iframe></div>` : ''}</div></article>`).join('');
+    if(count) count.textContent = albums.length;
   }
   document.querySelectorAll('.player-toggle').forEach(btn=>btn.addEventListener('click',()=>{
     const n=btn.dataset.album, panel=document.getElementById('album-embed-'+n), open=!panel.classList.contains('open');
